@@ -217,22 +217,48 @@
       td:first-child{font-weight:600;color:#273746;}
       tbody tr:hover{background:#FBFCFD;}
 
+      /* --- NEW ELEGANT SCALE DESIGN --- */
       .scale-legend{
-        background:#F7FAFC;
-        padding:15px;
-        border-radius:6px;
+        background:#F8FAFC;
+        padding:18px;
+        border-radius:8px;
         margin-top:15px;
         border:1px solid var(--line);
       }
-      .scale-legend ul {
-        margin: 0;
-        padding-left: 20px;
-        font-size: 11.5px;
-        color: var(--ink);
-        line-height: 1.5;
+      .scale-title {
+        font-weight: 700;
+        color: var(--navy);
+        margin-bottom: 12px;
+        font-size: 14px;
       }
-      .scale-legend li { margin-bottom: 4px; }
-      
+      .scale-grid {
+        display: flex;
+        flex-direction: column;
+        gap: 8px;
+      }
+      .scale-item {
+        background: #FFFFFF;
+        border: 1px solid var(--line);
+        padding: 10px 14px;
+        border-radius: 6px;
+        font-size: 12px;
+        line-height: 1.5;
+        color: var(--ink);
+        box-shadow: 0 1px 3px rgba(0,0,0,0.02);
+      }
+      .scale-item strong {
+        color: var(--navy);
+        font-size: 13px;
+      }
+      /* Highlighted Key Points */
+      .hl {
+        font-weight: 700;
+        color: var(--blue);
+        background: var(--blue-soft);
+        padding: 1px 5px;
+        border-radius: 4px;
+      }
+
       .rating-options{
         display:flex;
         justify-content:center;
@@ -286,7 +312,8 @@
         background: var(--success);
         font-size: 13px;
         padding: 10px 20px;
-        margin-top: 15px;
+        margin-top: 18px;
+        box-shadow: 0 2px 4px rgba(22, 132, 91, 0.2);
       }
       .btn-ack:hover { background: #126e4b; }
       
@@ -327,8 +354,8 @@
         .flex-row{align-items:stretch;flex-direction:column}
         .flex-row input{max-width:none!important}
         .btn-search{width:100%}
-        .rating-options{gap:6px; font-size:12px;}
-        .scale-legend ul { font-size: 11px; padding-left: 15px; }
+        .rating-options{gap:8px}
+        .scale-item { font-size: 11px; padding: 10px; }
       }
     </style>
   </head>
@@ -386,15 +413,26 @@
 
           <div class="section-card">
             <h3>Give Your Evaluation</h3>
+            
             <div class="scale-legend">
-              <div style="font-weight:700; color:var(--navy); margin-bottom:8px; font-size:14px;">Rating Scale Guide:</div>
-              <ul>
-                <li><strong>1 = Unsatisfactory:</strong> Performance does not meet job requirements. Fails to demonstrate required skills and produces work that does not meet quality standards.</li>
-                <li><strong>2 = Needs Improvement:</strong> Performance occasionally meets job requirements but needs development. Demonstrates some required skills but needs improvement in others.</li>
-                <li><strong>3 = Meets Expectations:</strong> Performance consistently meets job requirements. Demonstrates required skills and produces work that meets quality standards.</li>
-                <li><strong>4 = Exceeds Expectations:</strong> Performance frequently exceeds job requirements. Demonstrates strong skills, initiative, and consistently produces high-quality work.</li>
-                <li><strong>5 = Outstanding:</strong> Exceptional performance consistently exceeding job requirements. Demonstrates exceptional skills, initiative, and produces work of the highest quality.</li>
-              </ul>
+              <div class="scale-title">Rating Scale Guide:</div>
+              <div class="scale-grid">
+                <div class="scale-item">
+                  <strong>1 = Unsatisfactory:</strong> Performance <span class="hl">does not meet</span> job requirements. Fails to demonstrate required skills and produces work that does not meet quality standards.
+                </div>
+                <div class="scale-item">
+                  <strong>2 = Needs Improvement:</strong> Performance <span class="hl">occasionally meets</span> job requirements but needs development. Demonstrates some required skills but needs improvement in others.
+                </div>
+                <div class="scale-item">
+                  <strong>3 = Meets Expectations:</strong> Performance <span class="hl">consistently meets</span> job requirements. Demonstrates required skills and produces work that meets quality standards.
+                </div>
+                <div class="scale-item">
+                  <strong>4 = Exceeds Expectations:</strong> Performance <span class="hl">frequently exceeds</span> job requirements. Demonstrates strong skills, initiative, and consistently <span class="hl">produces high-quality work</span>.
+                </div>
+                <div class="scale-item">
+                  <strong>5 = Outstanding:</strong> Exceptional performance <span class="hl">consistently exceeding</span> job requirements. Demonstrates exceptional skills, initiative, and <span class="hl">produces work of the highest quality</span>.
+                </div>
+              </div>
               <div style="text-align: center;">
                 <button type="button" id="btnAck" class="btn-ack" onclick="acknowledgeScale()">I have read and understand the rating scale</button>
               </div>
@@ -481,7 +519,7 @@
       // =========================================================
       // REPLACE THIS URL WITH YOUR NEW GOOGLE APPS SCRIPT WEB APP URL
       // =========================================================
-      const API_URL = "https://script.google.com/macros/s/AKfycbxyep9uGSmU2F_fhd7KjfCmG9iB9ldsCYBBi3trpi-CMcmk4X7LVBa3hUn5I9FtnBDh/exec"; 
+      const API_URL = "YOUR_COPIED_WEB_APP_URL_HERE"; 
       // =========================================================
 
       let currentCriteriaList = [];
@@ -674,7 +712,6 @@
             document.getElementById('otpVerifyGroup').style.display = "flex";
             btn.innerText = "Resend OTP";
           } else {
-            // FIX: Safely parse error output if backend request failed
             document.getElementById('otpMsg').innerText = (res && res.message) ? res.message : ((res && res.error) ? res.error : "Error sending OTP.");
             document.getElementById('otpMsg').style.color = "var(--danger)";
             btn.innerText = "Send OTP";
@@ -762,6 +799,17 @@
             document.getElementById('searchMsg').innerText = "";
             
             resetTopLevelForm();
+            
+            // Re-lock criteria block for next submission
+            const evalBlock = document.getElementById('evaluationCriteriaBlock');
+            evalBlock.disabled = true;
+            evalBlock.style.opacity = "0.4";
+            evalBlock.style.pointerEvents = "none";
+
+            const ackBtn = document.getElementById('btnAck');
+            ackBtn.innerText = "I have read and understand the rating scale";
+            ackBtn.style.background = "var(--success)";
+            ackBtn.disabled = false;
             
             isOtpVerified = false;
             isEvaluatorVerified = false;
