@@ -218,14 +218,20 @@
       tbody tr:hover{background:#FBFCFD;}
 
       .scale-legend{
-        font-size:12px;
-        color:#40505F;
         background:#F7FAFC;
-        padding:10px 15px;
+        padding:15px;
         border-radius:6px;
         margin-top:15px;
         border:1px solid var(--line);
       }
+      .scale-legend ul {
+        margin: 0;
+        padding-left: 20px;
+        font-size: 11.5px;
+        color: var(--ink);
+        line-height: 1.5;
+      }
+      .scale-legend li { margin-bottom: 4px; }
       
       .rating-options{
         display:flex;
@@ -275,6 +281,15 @@
         background:#AEBAC5!important;
         cursor:not-allowed;
       }
+      
+      .btn-ack {
+        background: var(--success);
+        font-size: 13px;
+        padding: 10px 20px;
+        margin-top: 15px;
+      }
+      .btn-ack:hover { background: #126e4b; }
+      
       .btn-search{width:auto}
       .btn-submit{
         width:100%;
@@ -312,7 +327,8 @@
         .flex-row{align-items:stretch;flex-direction:column}
         .flex-row input{max-width:none!important}
         .btn-search{width:100%}
-        .rating-options{gap:8px}
+        .rating-options{gap:6px; font-size:12px;}
+        .scale-legend ul { font-size: 11px; padding-left: 15px; }
       }
     </style>
   </head>
@@ -371,34 +387,37 @@
           <div class="section-card">
             <h3>Give Your Evaluation</h3>
             <div class="scale-legend">
-              <div style="font-weight:700; color:var(--navy); margin-bottom:6px; font-size:13px;">Rating Scale Guide:</div>
-              <div style="display:flex; justify-content:space-between; font-weight:600; font-size:12px; margin-bottom:8px;">
-                <span>1 = Severely Unsatisfactory</span>
-                <span>2 = Needs Improvement</span>
-                <span>4 = Exceeds Expectations</span>
-                <span>5 = Exceptional</span>
-              </div>
-              <div style="font-size:11px; color:var(--muted); font-style:italic;">
-                *Note: Score 3 (Average) is omitted to encourage definitive feedback rather than neutral ratings.
+              <div style="font-weight:700; color:var(--navy); margin-bottom:8px; font-size:14px;">Rating Scale Guide:</div>
+              <ul>
+                <li><strong>1 = Unsatisfactory:</strong> Performance does not meet job requirements. Fails to demonstrate required skills and produces work that does not meet quality standards.</li>
+                <li><strong>2 = Needs Improvement:</strong> Performance occasionally meets job requirements but needs development. Demonstrates some required skills but needs improvement in others.</li>
+                <li><strong>3 = Meets Expectations:</strong> Performance consistently meets job requirements. Demonstrates required skills and produces work that meets quality standards.</li>
+                <li><strong>4 = Exceeds Expectations:</strong> Performance frequently exceeds job requirements. Demonstrates strong skills, initiative, and consistently produces high-quality work.</li>
+                <li><strong>5 = Outstanding:</strong> Exceptional performance consistently exceeding job requirements. Demonstrates exceptional skills, initiative, and produces work of the highest quality.</li>
+              </ul>
+              <div style="text-align: center;">
+                <button type="button" id="btnAck" class="btn-ack" onclick="acknowledgeScale()">I have read and understand the rating scale</button>
               </div>
             </div>
             
-            <table>
-              <thead>
-                <tr>
-                  <th>Criteria</th>
-                  <th style="width: 280px; text-align: center;">Select Rating (1 = Lowest, 5 = Best)</th>
-                </tr>
-              </thead>
-              <tbody id="criteriaTableBody">
-                <tr><td colspan="2" style="text-align: center; color: #888; font-style: italic; padding: 15px;">Search for an employee to load criteria.</td></tr>
-              </tbody>
-            </table>
-            
-            <div class="form-group" style="margin-top: 15px;">
-              <label>Supervisor Remarks</label>
-              <textarea id="supervisorRemarks" rows="2" required placeholder="Provide brief justification for the scores and overall performance feedback..."></textarea>
-            </div>
+            <fieldset id="evaluationCriteriaBlock" disabled style="border:0; padding:0; margin:0; opacity:0.4; pointer-events:none; transition:opacity 0.3s;">
+              <table>
+                <thead>
+                  <tr>
+                    <th>Criteria</th>
+                    <th style="width: 250px; text-align: center;">Select Rating</th>
+                  </tr>
+                </thead>
+                <tbody id="criteriaTableBody">
+                  <tr><td colspan="2" style="text-align: center; color: #888; font-style: italic; padding: 15px;">Search for an employee to load criteria.</td></tr>
+                </tbody>
+              </table>
+              
+              <div class="form-group" style="margin-top: 15px;">
+                <label>Supervisor Remarks</label>
+                <textarea id="supervisorRemarks" rows="2" required placeholder="Provide brief justification for the scores and overall performance feedback..."></textarea>
+              </div>
+            </fieldset>
           </div>
 
           <div class="bottom-panels">
@@ -469,7 +488,6 @@
       let isOtpVerified = false;
       let isEvaluatorVerified = false;
 
-      // Master fetch function to communicate with the Google Apps Script Backend
       async function callBackend(actionName, payloadData = {}) {
         try {
           const response = await fetch(API_URL, {
@@ -483,7 +501,7 @@
           return result.data;
         } catch (error) {
           console.error("API Error:", error);
-          return { error: "System Error. Please ensure the Apps Script URL is correct and deployed as 'Anyone'." };
+          return { error: "System Error: " + error.message };
         }
       }
 
@@ -512,10 +530,7 @@
           if (data.error) {
             document.getElementById('searchMsg').innerText = data.error;
             document.getElementById('searchMsg').style.color = "var(--danger)";
-            const formFieldset = document.getElementById('formContent');
-            formFieldset.disabled = true;
-            formFieldset.style.opacity = "0.4";
-            formFieldset.style.pointerEvents = "none";
+            resetTopLevelForm();
             return;
           }
 
@@ -536,16 +551,43 @@
           formFieldset.disabled = false;
           formFieldset.style.opacity = "1";
           formFieldset.style.pointerEvents = "auto";
+
+          // Lock the criteria section until acknowledged
+          const evalBlock = document.getElementById('evaluationCriteriaBlock');
+          evalBlock.disabled = true;
+          evalBlock.style.opacity = "0.4";
+          evalBlock.style.pointerEvents = "none";
+
+          const ackBtn = document.getElementById('btnAck');
+          ackBtn.innerText = "I have read and understand the rating scale";
+          ackBtn.style.background = "var(--success)";
+          ackBtn.disabled = false;
           
         } else {
           document.getElementById('searchMsg').innerText = "Employee ID not found. Please check and try again.";
           document.getElementById('searchMsg').style.color = "var(--danger)";
-          
-          const formFieldset = document.getElementById('formContent');
-          formFieldset.disabled = true;
-          formFieldset.style.opacity = "0.4";
-          formFieldset.style.pointerEvents = "none";
+          resetTopLevelForm();
         }
+      }
+
+      function resetTopLevelForm() {
+        const formFieldset = document.getElementById('formContent');
+        formFieldset.disabled = true;
+        formFieldset.style.opacity = "0.4";
+        formFieldset.style.pointerEvents = "none";
+      }
+
+      function acknowledgeScale() {
+        const evalBlock = document.getElementById('evaluationCriteriaBlock');
+        const ackBtn = document.getElementById('btnAck');
+        
+        evalBlock.disabled = false;
+        evalBlock.style.opacity = "1";
+        evalBlock.style.pointerEvents = "auto";
+        
+        ackBtn.innerText = "Scale Acknowledged ✓";
+        ackBtn.style.background = "#555";
+        ackBtn.disabled = true;
       }
 
       function buildCriteriaTable(criteriaArr) {
@@ -562,6 +604,7 @@
             <div class="rating-options">
               <label><input type="radio" name="score_${index}" value="1" required>1</label>
               <label><input type="radio" name="score_${index}" value="2">2</label>
+              <label><input type="radio" name="score_${index}" value="3">3</label>
               <label><input type="radio" name="score_${index}" value="4">4</label>
               <label><input type="radio" name="score_${index}" value="5">5</label>
             </div>
@@ -631,7 +674,8 @@
             document.getElementById('otpVerifyGroup').style.display = "flex";
             btn.innerText = "Resend OTP";
           } else {
-            document.getElementById('otpMsg').innerText = res ? res.message : "Error sending OTP.";
+            // FIX: Safely parse error output if backend request failed
+            document.getElementById('otpMsg').innerText = (res && res.message) ? res.message : ((res && res.error) ? res.error : "Error sending OTP.");
             document.getElementById('otpMsg').style.color = "var(--danger)";
             btn.innerText = "Send OTP";
           }
@@ -649,7 +693,7 @@
         }
         
         callBackend('verifyOtp', { email: email, otp: otp }).then(isValid => {
-          if (isValid) {
+          if (isValid === true) {
             isOtpVerified = true;
             document.getElementById('otpMsg').innerText = "Email Verified! ✓";
             document.getElementById('otpMsg').style.color = "var(--success)";
@@ -717,10 +761,7 @@
             document.getElementById('searchInput').value = "";
             document.getElementById('searchMsg').innerText = "";
             
-            const formFieldset = document.getElementById('formContent');
-            formFieldset.disabled = true;
-            formFieldset.style.opacity = "0.4";
-            formFieldset.style.pointerEvents = "none";
+            resetTopLevelForm();
             
             isOtpVerified = false;
             isEvaluatorVerified = false;
@@ -739,7 +780,7 @@
             
             btn.innerText = "Submit Final Evaluation";
           } else {
-            alert("Error: " + (response ? response.message : "Failed to submit evaluation."));
+            alert("Error: " + (response ? (response.message || response.error) : "Failed to submit evaluation."));
             btn.disabled = false;
             btn.innerText = "Submit Final Evaluation";
           }
