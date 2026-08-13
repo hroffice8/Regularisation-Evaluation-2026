@@ -1,0 +1,750 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Performance Evaluation Form for Below-Officer Grade Employees (July 2025 to June 2026)</title>
+    
+    <style>
+      :root{
+        --navy:#123B63;
+        --blue:#1E5B94;
+        --blue-soft:#EAF3FB;
+        --ink:#17212B;
+        --muted:#667382;
+        --line:#DCE4EC;
+        --surface:#FFFFFF;
+        --bg:#F3F6F9;
+        --success:#16845B;
+        --danger:#B42318;
+        --shadow:0 8px 24px rgba(18,59,99,.06);
+        --radius:8px;
+      }
+
+      *{box-sizing:border-box}
+      body{
+        margin:0;
+        font-family:"Segoe UI",Tahoma,Arial,sans-serif;
+        background:linear-gradient(180deg,#EEF3F8 0,#F7F9FB 45%,#F3F6F9 100%);
+        color:var(--ink);
+        line-height:1.4;
+      }
+
+      .container{
+        max-width:960px;
+        margin:20px auto;
+        background:var(--surface);
+        border:1px solid #E4EAF0;
+        border-radius:12px;
+        box-shadow:var(--shadow);
+        overflow:hidden;
+        position:relative;
+        padding-bottom:50px;
+      }
+
+      .page-header{
+        text-align:left;
+        margin:0;
+        padding:20px 30px 18px;
+        background:linear-gradient(135deg,#123B63 0%,#1E5B94 100%);
+        color:#fff;
+        position:relative;
+      }
+      .page-header:after{
+        content:"";
+        position:absolute;
+        left:30px;
+        bottom:0;
+        width:60px;
+        height:4px;
+        background:#7CC4F5;
+        border-radius:4px;
+      }
+      .page-header h1{
+        color:#fff;
+        margin:0 0 4px;
+        font-size:20px;
+        font-weight:700;
+        letter-spacing:.2px;
+      }
+      .page-header h2{
+        color:#fff;
+        margin:0;
+        font-size:15px;
+        font-weight:500;
+      }
+      .page-header h2 small{
+        color:#DCEBFA;
+        font-size:12px;
+      }
+
+      .content-wrap{padding:20px 30px 0}
+
+      .form-group{margin-bottom:12px}
+      label{
+        display:block;
+        font-weight:650;
+        margin-bottom:4px;
+        font-size:10px;
+        color:#526170;
+        text-transform:uppercase;
+        letter-spacing:.5px;
+      }
+
+      input[type="text"],input[type="email"],textarea{
+        width:100%;
+        padding:8px 10px;
+        border:1px solid #CDD7E1;
+        border-radius:6px;
+        background:#fff;
+        color:var(--ink);
+        font-family:inherit;
+        font-size:13px;
+        transition:border-color .2s,box-shadow .2s;
+      }
+      textarea{resize:vertical;min-height:60px}
+      input[type="text"]:focus,input[type="email"]:focus,textarea:focus{
+        border-color:#4A88BC;
+        outline:none;
+        box-shadow:0 0 0 3px rgba(30,91,148,.11);
+      }
+      .readonly-field{
+        background:#F7F9FB!important;
+        color:#263746!important;
+        border-color:#D9E1E8!important;
+        pointer-events:none;
+        font-weight:600;
+      }
+
+      .search-panel{
+        background:#F7FAFC;
+        border:1px solid var(--line);
+        border-radius:8px;
+        padding:15px;
+        margin-bottom:15px;
+      }
+      .search-title{
+        font-size:13px;
+        font-weight:700;
+        color:var(--navy);
+        margin-bottom:2px;
+      }
+      .search-subtitle{
+        font-size:11px;
+        color:var(--muted);
+        margin-bottom:10px;
+      }
+
+      .warning-banner{
+        background:#FFF8E8;
+        color:#8A5A00;
+        padding:10px 15px;
+        border-radius:6px;
+        border:1px solid #F0D99A;
+        margin:20px 0 10px 0;
+        font-size:12px;
+        font-weight:650;
+        display:flex;
+        align-items:center;
+        justify-content:center;
+        gap:8px;
+      }
+
+      .section-card{
+        margin-bottom:20px;
+        border:1px solid var(--line);
+        border-radius:8px;
+        background:#fff;
+        overflow:hidden;
+        height: 100%; 
+      }
+      .section-card h3{
+        margin:0;
+        padding:10px 15px;
+        color:var(--navy);
+        font-size:13px;
+        border-bottom:1px solid var(--line);
+        background:#F8FAFC;
+        font-weight:700;
+      }
+      
+      .top-panels { display: grid; grid-template-columns: 1fr 1fr; gap: 15px; margin-bottom: 20px;}
+      .bottom-panels { display: grid; grid-template-columns: 1fr 1fr; gap: 15px; margin-bottom: 10px;}
+      
+      .section-card > .details-grid,
+      .section-card > .scale-legend,
+      .section-card > table,
+      .section-card > .form-group,
+      .section-card > .verification-box{
+        margin-left:15px;
+        margin-right:15px;
+      }
+      .section-card > .details-grid{margin-top:15px}
+      .section-card > .verification-box{margin-top:15px; margin-bottom:15px;}
+      .section-card > .form-group:last-child{margin-bottom:15px}
+
+      .details-grid{
+        display:grid;
+        grid-template-columns:repeat(2,1fr);
+        gap:10px 12px;
+        margin-bottom:15px;
+      }
+      
+      table{
+        width:calc(100% - 30px);
+        border-collapse:collapse;
+        margin:15px;
+        font-size:13px;
+        border:1px solid var(--line);
+        border-radius:6px;
+        overflow:hidden;
+      }
+      th,td{
+        padding:6px 10px;
+        text-align:left;
+        border-bottom:1px solid #E8EDF2;
+      }
+      tr:last-child td{border-bottom:none;}
+      th{
+        background:var(--blue-soft);
+        color:var(--navy);
+        font-size:11px;
+        text-transform:uppercase;
+        font-weight:700;
+        border-top: 1px solid var(--line);
+        border-bottom:2px solid var(--blue);
+      }
+      td:first-child{font-weight:600;color:#273746;}
+      tbody tr:hover{background:#FBFCFD;}
+
+      .scale-legend{
+        font-size:12px;
+        color:#40505F;
+        background:#F7FAFC;
+        padding:10px 15px;
+        border-radius:6px;
+        margin-top:15px;
+        border:1px solid var(--line);
+      }
+      
+      .rating-options{
+        display:flex;
+        justify-content:center;
+        align-items:center;
+        gap:15px;
+      }
+      .rating-options label{
+        display:flex;
+        flex-direction:row;
+        align-items:center;
+        gap:5px;
+        margin:0;
+        color:var(--ink);
+        font-size:14px;
+        font-weight:600;
+        cursor:pointer;
+      }
+      .rating-options input{
+        margin:0;
+        transform:scale(1.2);
+        accent-color:var(--blue);
+        cursor:pointer;
+      }
+
+      .verification-box{
+        background:#F8FAFC;
+        padding:15px;
+        border-radius:8px;
+        border:1px solid var(--line);
+      }
+
+      button{
+        background:var(--blue);
+        color:#fff;
+        border:none;
+        padding:9px 15px;
+        cursor:pointer;
+        border-radius:6px;
+        font-size:12px;
+        font-weight:650;
+        transition:background .2s,transform .1s;
+      }
+      button:hover{background:#174D7E}
+      button:active{transform:translateY(1px)}
+      button:disabled{
+        background:#AEBAC5!important;
+        cursor:not-allowed;
+      }
+      .btn-search{width:auto}
+      .btn-submit{
+        width:100%;
+        padding:12px;
+        font-size:14px;
+        background:#123B63;
+      }
+      .btn-submit:hover{background:#0D2F4F}
+      .flex-row{display:flex;gap:10px;align-items:flex-end}
+
+      .status-text{
+        font-size:11px;
+        display:block;
+        margin-top:6px;
+        font-weight:600;
+      }
+
+      .dev-footer{
+        position:absolute;
+        bottom:15px;
+        left:0;
+        width:100%;
+        text-align:center;
+        font-size:10px;
+        color:#8996A3;
+      }
+
+      @media(max-width:850px){
+        .container{margin:0;border-radius:0;min-height:100vh}
+        .top-panels, .bottom-panels { grid-template-columns: 1fr; gap: 0; }
+        .section-card { margin-bottom: 20px !important; }
+      }
+      @media(max-width:600px){
+        .details-grid{grid-template-columns:1fr}
+        .flex-row{align-items:stretch;flex-direction:column}
+        .flex-row input{max-width:none!important}
+        .btn-search{width:100%}
+        .rating-options{gap:8px}
+      }
+    </style>
+  </head>
+  <body>
+    <div class="container">
+      
+      <div class="page-header">
+        <h1>Daffodil International University</h1>
+        <h2>Performance Evaluation Form for Below-Officer Grade Employees <small>(July 2025 to June 2026)</small></h2>
+      </div>
+      
+      <div class="content-wrap">
+      
+      <div id="instructionsBanner" class="search-panel" style="display:none; padding:12px; margin-bottom:12px;"></div>
+      
+      <div class="search-panel">
+        <div class="search-title">Start Evaluation</div>
+        <div class="search-subtitle">Enter the employee ID to retrieve the employee information and evaluation criteria.</div>
+        <label>Employee ID (Subject of Evaluation)</label>
+        <div class="flex-row">
+          <input type="text" id="searchInput" placeholder="e.g. 710000000" style="max-width: 250px;">
+          <button type="button" class="btn-search" onclick="searchEmployee()">Find Employee</button>
+        </div>
+        <span id="searchMsg" class="status-text" style="color: #d9534f;"></span>
+      </div>
+
+      <form id="evalForm" onsubmit="event.preventDefault(); submitData();" style="display:block;">
+        
+        <fieldset id="formContent" disabled style="border:0; padding:0; margin:0; opacity:0.4; pointer-events:none; transition:opacity 0.3s;">
+          
+          <div class="top-panels">
+            <div class="section-card" style="margin-bottom: 0;">
+              <h3>Employee Information</h3>
+              <div class="details-grid">
+                <div><label>Employee ID</label><input type="text" id="empId" class="readonly-field" readonly></div>
+                <div><label>Employee Name</label><input type="text" id="empName" class="readonly-field" readonly></div>
+                <div><label>Designation</label><input type="text" id="empDesignation" class="readonly-field" readonly></div>
+                <div><label>Department</label><input type="text" id="empDepartment" class="readonly-field" readonly></div>
+                <div><label>Joining Date</label><input type="text" id="empJoiningDate" class="readonly-field" readonly></div>
+                <div><label>Job Tenure</label><input type="text" id="empTenure" class="readonly-field" readonly style="color: var(--blue);"></div>
+              </div>
+            </div>
+
+            <div class="section-card" style="margin-bottom: 0;">
+              <h3>Highest Educational Qualification</h3>
+              <div class="details-grid">
+                <div style="grid-column: span 2;"><label>Degree Name</label><input type="text" id="eduDegree" required placeholder="e.g. B.Sc"></div>
+                <div style="grid-column: span 2;"><label>Institution/Board</label><input type="text" id="eduInstitution" required placeholder="e.g. Dhaka Board"></div>
+                <div><label>Group/Major</label><input type="text" id="eduMajor" required placeholder="e.g. Science"></div>
+                <div><label>Passing Year</label><input type="text" id="eduYear" required placeholder="e.g. 2018"></div>
+                <div style="grid-column: span 2;"><label>Result</label><input type="text" id="eduResult" required placeholder="e.g. GPA 5.0"></div>
+              </div>
+            </div>
+          </div>
+
+          <div class="section-card">
+            <h3>Give Your Evaluation</h3>
+            <div class="scale-legend">
+              <div style="font-weight:700; color:var(--navy); margin-bottom:6px; font-size:13px;">Rating Scale Guide:</div>
+              <div style="display:flex; justify-content:space-between; font-weight:600; font-size:12px; margin-bottom:8px;">
+                <span>1 = Severely Unsatisfactory</span>
+                <span>2 = Needs Improvement</span>
+                <span>4 = Exceeds Expectations</span>
+                <span>5 = Exceptional</span>
+              </div>
+              <div style="font-size:11px; color:var(--muted); font-style:italic;">
+                *Note: Score 3 (Average) is omitted to encourage definitive feedback rather than neutral ratings.
+              </div>
+            </div>
+            
+            <table>
+              <thead>
+                <tr>
+                  <th>Criteria</th>
+                  <th style="width: 280px; text-align: center;">Select Rating (1 = Lowest, 5 = Best)</th>
+                </tr>
+              </thead>
+              <tbody id="criteriaTableBody">
+                <tr><td colspan="2" style="text-align: center; color: #888; font-style: italic; padding: 15px;">Search for an employee to load criteria.</td></tr>
+              </tbody>
+            </table>
+            
+            <div class="form-group" style="margin-top: 15px;">
+              <label>Supervisor Remarks</label>
+              <textarea id="supervisorRemarks" rows="2" required placeholder="Provide brief justification for the scores and overall performance feedback..."></textarea>
+            </div>
+          </div>
+
+          <div class="bottom-panels">
+            <div class="section-card" style="margin-bottom: 0;">
+              <h3>Verify Your Identity</h3>
+              <div class="verification-box">
+                <label>Evaluator ID</label>
+                <div class="flex-row">
+                  <input type="text" id="evaluatorIdInput" placeholder="Enter official ID" required style="max-width: 200px;">
+                  <button type="button" class="btn-search" onclick="fetchEvaluatorInfo()" id="btnFetchEval">Verify</button>
+                </div>
+                <span id="evalMsg" class="status-text"></span>
+                
+                <div class="details-grid" style="margin-top: 15px; display:none; grid-template-columns: 1fr;" id="evaluatorDetailsBox">
+                  <div><label>Your Name</label><input type="text" id="evaluatorName" class="readonly-field" readonly required></div>
+                  <div><label>Your Designation</label><input type="text" id="evaluatorDesignation" class="readonly-field" readonly required></div>
+                  <div><label>Your Department</label><input type="text" id="evaluatorDepartment" class="readonly-field" readonly required></div>
+                </div>
+              </div>
+            </div>
+
+            <div class="section-card" style="margin-bottom: 0;">
+              <h3>Email Verification</h3>
+              <div class="verification-box">
+                <p style="font-size: 11px; margin: 0 0 8px 0; color: var(--muted);">A PDF copy of this evaluation will be securely sent to the email provided below.</p>
+                <div class="flex-row" style="margin-bottom: 10px;">
+                  <div style="flex: 2;">
+                    <input type="email" id="supervisorEmail" required placeholder="Enter official Email">
+                  </div>
+                  <div>
+                    <button type="button" style="background:var(--ink);" id="btnSendOtp" onclick="sendOtp()">Send OTP</button>
+                  </div>
+                </div>
+                
+                <div class="flex-row" id="otpVerifyGroup" style="display:none;">
+                  <div style="flex: 2;">
+                    <input type="text" id="otpInput" placeholder="6-digit OTP" style="letter-spacing: 2px; text-align: center;">
+                  </div>
+                  <div>
+                    <button type="button" id="btnVerifyOtp" onclick="verifyOtp()" style="background:var(--blue);">Verify OTP</button>
+                  </div>
+                </div>
+                <span id="otpMsg" class="status-text"></span>
+              </div>
+            </div>
+          </div>
+
+          <div class="warning-banner">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"></path><line x1="12" y1="9" x2="12" y2="13"></line><line x1="12" y1="17" x2="12.01" y2="17"></line></svg>
+            IMPORTANT: Once submitted, the evaluation ratings cannot be changed.
+          </div>
+          <button type="submit" id="submitBtn" class="btn-submit" disabled>Submit Final Evaluation</button>
+        </fieldset>
+      </form>
+      
+      </div>
+      <div class="dev-footer">Developed by Daffodil HR</div>
+    </div>
+
+    <script>
+      // =========================================================
+      // REPLACE THIS URL WITH YOUR NEW GOOGLE APPS SCRIPT WEB APP URL
+      // =========================================================
+      const API_URL = "https://script.google.com/macros/s/AKfycbxyep9uGSmU2F_fhd7KjfCmG9iB9ldsCYBBi3trpi-CMcmk4X7LVBa3hUn5I9FtnBDh/exec"; 
+      // =========================================================
+
+      let currentCriteriaList = [];
+      let isOtpVerified = false;
+      let isEvaluatorVerified = false;
+
+      // Master fetch function to communicate with the Google Apps Script Backend
+      async function callBackend(actionName, payloadData = {}) {
+        try {
+          const response = await fetch(API_URL, {
+            method: 'POST',
+            body: JSON.stringify({ action: actionName, ...payloadData })
+          });
+          const result = await response.json();
+          if (result.status === 'error') {
+            throw new Error(result.message);
+          }
+          return result.data;
+        } catch (error) {
+          console.error("API Error:", error);
+          return { error: "System Error. Please ensure the Apps Script URL is correct and deployed as 'Anyone'." };
+        }
+      }
+
+      window.onload = function() {
+        callBackend('getSettings').then(text => {
+          if (text && !text.error) {
+            const banner = document.getElementById('instructionsBanner');
+            banner.innerText = text;
+            banner.style.display = 'block';
+          }
+        });
+      };
+
+      function searchEmployee() {
+        const id = document.getElementById('searchInput').value;
+        if (!id) return;
+        
+        document.getElementById('searchMsg').innerText = "Fetching employee data...";
+        document.getElementById('searchMsg').style.color = "var(--blue)";
+        
+        callBackend('getEmployee', { employeeId: id }).then(populateForm);
+      }
+
+      function populateForm(data) {
+        if (data) {
+          if (data.error) {
+            document.getElementById('searchMsg').innerText = data.error;
+            document.getElementById('searchMsg').style.color = "var(--danger)";
+            const formFieldset = document.getElementById('formContent');
+            formFieldset.disabled = true;
+            formFieldset.style.opacity = "0.4";
+            formFieldset.style.pointerEvents = "none";
+            return;
+          }
+
+          document.getElementById('searchMsg').innerText = "Employee found. Form unlocked.";
+          document.getElementById('searchMsg').style.color = "var(--success)";
+          
+          document.getElementById('empId').value = data.id;
+          document.getElementById('empName').value = data.name;
+          document.getElementById('empDesignation').value = data.designation;
+          document.getElementById('empDepartment').value = data.department;
+          document.getElementById('empJoiningDate').value = data.joiningDate;
+          document.getElementById('empTenure').value = data.tenure || "N/A"; 
+          
+          currentCriteriaList = data.criteria;
+          buildCriteriaTable(data.criteria);
+          
+          const formFieldset = document.getElementById('formContent');
+          formFieldset.disabled = false;
+          formFieldset.style.opacity = "1";
+          formFieldset.style.pointerEvents = "auto";
+          
+        } else {
+          document.getElementById('searchMsg').innerText = "Employee ID not found. Please check and try again.";
+          document.getElementById('searchMsg').style.color = "var(--danger)";
+          
+          const formFieldset = document.getElementById('formContent');
+          formFieldset.disabled = true;
+          formFieldset.style.opacity = "0.4";
+          formFieldset.style.pointerEvents = "none";
+        }
+      }
+
+      function buildCriteriaTable(criteriaArr) {
+        const tbody = document.getElementById('criteriaTableBody');
+        tbody.innerHTML = ''; 
+        
+        criteriaArr.forEach((criterion, index) => {
+          const row = document.createElement('tr');
+          const tdText = document.createElement('td');
+          tdText.innerText = criterion;
+          
+          const tdRating = document.createElement('td');
+          tdRating.innerHTML = `
+            <div class="rating-options">
+              <label><input type="radio" name="score_${index}" value="1" required>1</label>
+              <label><input type="radio" name="score_${index}" value="2">2</label>
+              <label><input type="radio" name="score_${index}" value="4">4</label>
+              <label><input type="radio" name="score_${index}" value="5">5</label>
+            </div>
+          `;
+          
+          row.appendChild(tdText);
+          row.appendChild(tdRating);
+          tbody.appendChild(row);
+        });
+      }
+
+      function fetchEvaluatorInfo() {
+        const evalId = document.getElementById('evaluatorIdInput').value;
+        if (!evalId) {
+          alert("Please enter your Evaluator ID first.");
+          return;
+        }
+        
+        const btn = document.getElementById('btnFetchEval');
+        const msg = document.getElementById('evalMsg');
+        btn.innerText = "Verifying...";
+        btn.disabled = true;
+        msg.innerText = "";
+        
+        callBackend('getEvaluator', { evalId: evalId }).then(info => {
+          btn.innerText = "Verify";
+          btn.disabled = false;
+          
+          if (info && !info.error) {
+            document.getElementById('evaluatorName').value = info.name;
+            document.getElementById('evaluatorDesignation').value = info.designation;
+            document.getElementById('evaluatorDepartment').value = info.department;
+            
+            document.getElementById('evaluatorDetailsBox').style.display = "grid";
+            document.getElementById('evaluatorIdInput').readOnly = true;
+            document.getElementById('evaluatorIdInput').classList.add("readonly-field");
+            btn.style.display = "none";
+            
+            msg.innerText = "Identity Verified ✓";
+            msg.style.color = "var(--success)";
+            isEvaluatorVerified = true;
+          } else {
+            msg.innerText = info ? info.error : "Unknown error occurred.";
+            msg.style.color = "var(--danger)";
+            isEvaluatorVerified = false;
+            document.getElementById('evaluatorDetailsBox').style.display = "none";
+          }
+        });
+      }
+
+      function sendOtp() {
+        const email = document.getElementById('supervisorEmail').value;
+        if (!email) {
+          alert("Please enter your official email first.");
+          return;
+        }
+        
+        const btn = document.getElementById('btnSendOtp');
+        btn.innerText = "Sending...";
+        btn.disabled = true;
+        document.getElementById('otpMsg').innerText = "";
+        
+        callBackend('sendOtp', { email: email }).then(res => {
+          if (res && res.success) {
+            document.getElementById('otpMsg').innerText = "OTP sent to " + email;
+            document.getElementById('otpMsg').style.color = "var(--success)";
+            document.getElementById('otpVerifyGroup').style.display = "flex";
+            btn.innerText = "Resend OTP";
+          } else {
+            document.getElementById('otpMsg').innerText = res ? res.message : "Error sending OTP.";
+            document.getElementById('otpMsg').style.color = "var(--danger)";
+            btn.innerText = "Send OTP";
+          }
+          btn.disabled = false;
+        });
+      }
+
+      function verifyOtp() {
+        const email = document.getElementById('supervisorEmail').value;
+        const otp = document.getElementById('otpInput').value;
+        
+        if (!otp) {
+          alert("Please enter the OTP.");
+          return;
+        }
+        
+        callBackend('verifyOtp', { email: email, otp: otp }).then(isValid => {
+          if (isValid) {
+            isOtpVerified = true;
+            document.getElementById('otpMsg').innerText = "Email Verified! ✓";
+            document.getElementById('otpMsg').style.color = "var(--success)";
+            document.getElementById('submitBtn').disabled = false;
+            document.getElementById('otpInput').disabled = true;
+            document.getElementById('btnVerifyOtp').disabled = true;
+            document.getElementById('supervisorEmail').readOnly = true;
+            document.getElementById('supervisorEmail').classList.add("readonly-field");
+          } else {
+            document.getElementById('otpMsg').innerText = "Invalid OTP or OTP Expired. Try again.";
+            document.getElementById('otpMsg').style.color = "var(--danger)";
+          }
+        });
+      }
+
+      function submitData() {
+        if (!isEvaluatorVerified) {
+          alert("Please Verify Your Identity before submitting.");
+          return;
+        }
+        if (!isOtpVerified) {
+          alert("Please complete the Email verification before submitting.");
+          return;
+        }
+
+        const btn = document.getElementById('submitBtn');
+        btn.innerText = "Saving Final Evaluation...";
+        btn.disabled = true;
+        
+        let scores = [];
+        for (let i = 0; i < currentCriteriaList.length; i++) {
+          const selected = document.querySelector(`input[name="score_${i}"]:checked`);
+          scores.push(selected ? selected.value : "");
+        }
+
+        const formData = {
+          empId: document.getElementById('empId').value,
+          empName: document.getElementById('empName').value,
+          empDesignation: document.getElementById('empDesignation').value,
+          empDepartment: document.getElementById('empDepartment').value,
+          empJoiningDate: document.getElementById('empJoiningDate').value,
+          empTenure: document.getElementById('empTenure').value,
+          
+          eduDegree: document.getElementById('eduDegree').value,
+          eduInstitution: document.getElementById('eduInstitution').value,
+          eduMajor: document.getElementById('eduMajor').value,
+          eduYear: document.getElementById('eduYear').value,
+          eduResult: document.getElementById('eduResult').value,
+          
+          evaluatorName: document.getElementById('evaluatorName').value,
+          evaluatorDesignation: document.getElementById('evaluatorDesignation').value,
+          evaluatorDepartment: document.getElementById('evaluatorDepartment').value,
+          
+          criteriaList: currentCriteriaList,
+          scores: scores,
+          supervisorRemarks: document.getElementById('supervisorRemarks').value,
+          supervisorEmail: document.getElementById('supervisorEmail').value
+        };
+
+        callBackend('submit', { formData: formData }).then(response => {
+          if (response && response.success) {
+            alert("Evaluation submitted successfully! A PDF copy will be emailed to you shortly.");
+            
+            document.getElementById('evalForm').reset();
+            document.getElementById('searchInput').value = "";
+            document.getElementById('searchMsg').innerText = "";
+            
+            const formFieldset = document.getElementById('formContent');
+            formFieldset.disabled = true;
+            formFieldset.style.opacity = "0.4";
+            formFieldset.style.pointerEvents = "none";
+            
+            isOtpVerified = false;
+            isEvaluatorVerified = false;
+            document.getElementById('submitBtn').disabled = true;
+            document.getElementById('otpVerifyGroup').style.display = "none";
+            document.getElementById('evaluatorDetailsBox').style.display = "none";
+            document.getElementById('evaluatorIdInput').readOnly = false;
+            document.getElementById('evaluatorIdInput').classList.remove("readonly-field");
+            document.getElementById('btnFetchEval').style.display = "block";
+            document.getElementById('evalMsg').innerText = "";
+            document.getElementById('otpInput').disabled = false;
+            document.getElementById('btnVerifyOtp').disabled = false;
+            document.getElementById('supervisorEmail').readOnly = false;
+            document.getElementById('supervisorEmail').classList.remove("readonly-field");
+            document.getElementById('otpMsg').innerText = "";
+            
+            btn.innerText = "Submit Final Evaluation";
+          } else {
+            alert("Error: " + (response ? response.message : "Failed to submit evaluation."));
+            btn.disabled = false;
+            btn.innerText = "Submit Final Evaluation";
+          }
+        });
+      }
+    </script>
+  </body>
+</html>
