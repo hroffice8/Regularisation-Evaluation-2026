@@ -80,6 +80,34 @@
 
       .content-wrap{padding:20px 30px 0}
 
+      /* --- NEW COMPACT INSTRUCTIONS PANEL --- */
+      .instructions-panel {
+        background: var(--blue-soft);
+        border: 1px solid var(--line);
+        border-radius: 8px;
+        padding: 12px 15px;
+        margin-bottom: 20px;
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px;
+        align-items: center;
+      }
+      .instructions-panel strong {
+        color: var(--navy);
+        font-size: 13px;
+        margin-right: 5px;
+      }
+      .step-badge {
+        background: #fff;
+        border: 1px solid #cdd7e1;
+        padding: 5px 10px;
+        border-radius: 50px;
+        font-size: 11px;
+        font-weight: 600;
+        color: var(--ink);
+        box-shadow: 0 1px 2px rgba(0,0,0,0.03);
+      }
+
       .form-group{margin-bottom:12px}
       label{
         display:block;
@@ -217,7 +245,6 @@
       td:first-child{font-weight:600;color:#273746;}
       tbody tr:hover{background:#FBFCFD;}
 
-      /* --- NEW ELEGANT SCALE DESIGN --- */
       .scale-legend{
         background:#F8FAFC;
         padding:18px;
@@ -250,7 +277,6 @@
         color: var(--navy);
         font-size: 13px;
       }
-      /* Highlighted Key Points */
       .hl {
         font-weight: 700;
         color: var(--blue);
@@ -369,7 +395,15 @@
       
       <div class="content-wrap">
       
-      <div id="instructionsBanner" class="search-panel" style="display:none; padding:12px; margin-bottom:12px;"></div>
+      <!-- Hardcoded Concise Instructions -->
+      <div class="instructions-panel">
+        <strong>Quick Guide:</strong>
+        <div class="step-badge">1. Search ID</div>
+        <div class="step-badge">2. Verify Info & Add Education (Use 'N/A' if blank)</div>
+        <div class="step-badge">3. Rate Criteria</div>
+        <div class="step-badge">4. Verify Identity (OTP)</div>
+        <div class="step-badge">5. Submit & Get PDF</div>
+      </div>
       
       <div class="search-panel">
         <div class="search-title">Start Evaluation</div>
@@ -517,8 +551,6 @@
 
     <script>
       // =========================================================
-      // REPLACE THIS URL WITH YOUR NEW GOOGLE APPS SCRIPT WEB APP URL
-      // =========================================================
       const API_URL = "https://script.google.com/macros/s/AKfycbxyep9uGSmU2F_fhd7KjfCmG9iB9ldsCYBBi3trpi-CMcmk4X7LVBa3hUn5I9FtnBDh/exec"; 
       // =========================================================
 
@@ -542,16 +574,6 @@
           return { error: "System Error: " + error.message };
         }
       }
-
-      window.onload = function() {
-        callBackend('getSettings').then(text => {
-          if (text && !text.error) {
-            const banner = document.getElementById('instructionsBanner');
-            banner.innerText = text;
-            banner.style.display = 'block';
-          }
-        });
-      };
 
       function searchEmployee() {
         const id = document.getElementById('searchInput').value;
@@ -800,7 +822,6 @@
             
             resetTopLevelForm();
             
-            // Re-lock criteria block for next submission
             const evalBlock = document.getElementById('evaluationCriteriaBlock');
             evalBlock.disabled = true;
             evalBlock.style.opacity = "0.4";
