@@ -80,32 +80,26 @@
 
       .content-wrap{padding:20px 30px 0}
 
-      /* --- NEW COMPACT INSTRUCTIONS PANEL --- */
+      /* --- NEW DETAILED INSTRUCTIONS PANEL --- */
       .instructions-panel {
         background: var(--blue-soft);
         border: 1px solid var(--line);
         border-radius: 8px;
-        padding: 12px 15px;
+        padding: 15px 20px;
         margin-bottom: 20px;
-        display: flex;
-        flex-wrap: wrap;
-        gap: 8px;
-        align-items: center;
-      }
-      .instructions-panel strong {
-        color: var(--navy);
-        font-size: 13px;
-        margin-right: 5px;
-      }
-      .step-badge {
-        background: #fff;
-        border: 1px solid #cdd7e1;
-        padding: 5px 10px;
-        border-radius: 50px;
-        font-size: 11px;
-        font-weight: 600;
         color: var(--ink);
-        box-shadow: 0 1px 2px rgba(0,0,0,0.03);
+        font-size: 13px;
+        line-height: 1.5;
+      }
+      .instructions-panel p {
+        margin: 0 0 10px 0;
+      }
+      .instructions-list {
+        margin: 0;
+        padding-left: 20px;
+      }
+      .instructions-list li {
+        margin-bottom: 4px;
       }
 
       .form-group{margin-bottom:12px}
@@ -395,14 +389,19 @@
       
       <div class="content-wrap">
       
-      <!-- Hardcoded Concise Instructions -->
-      <div class="instructions-panel">
-        <strong>Quick Guide:</strong>
-        <div class="step-badge">1. Search ID</div>
-        <div class="step-badge">2. Verify Info & Add Education (Use 'N/A' if blank)</div>
-        <div class="step-badge">3. Rate Criteria</div>
-        <div class="step-badge">4. Verify Identity (OTP)</div>
-        <div class="step-badge">5. Submit & Get PDF</div>
+      <!-- Hardcoded Detailed Instructions -->
+      <div class="instructions-panel" id="instructionsBanner">
+        <p><strong>Dear Sir/Madam,</strong><br>
+        Please use this system to evaluate the performance of the Below-Officer Grade Employees under your supervision:</p>
+        <ol class="instructions-list">
+          <li>Search for the employee using the Employee ID.</li>
+          <li>Check the employee information displayed after the ID search.</li>
+          <li>Accurately complete the educational qualification and other required information.</li>
+          <li>Provide a rating for each evaluation criterion.</li>
+          <li>Do not leave any field blank. If any information is not applicable, please enter "N/A."</li>
+          <li>Verify your identity and email using the OTP, then submit the evaluation.</li>
+          <li>After successful submission, you will receive a PDF copy of the completed evaluation form by email.</li>
+        </ol>
       </div>
       
       <div class="search-panel">
