@@ -23,15 +23,16 @@
       *{box-sizing:border-box}
       body{
         margin:0;
-        /* Integrating Kalpurush alongside standard UI fonts */
-        font-family: 'Segoe UI', Kalpurush, Arial, sans-serif;
+        font-family: 'Segoe UI', Arial, sans-serif;
         background:linear-gradient(180deg,#EEF3F8 0,#F7F9FB 45%,#F3F6F9 100%);
         color:var(--ink);
         line-height:1.4;
       }
 
+      /* WIDESCREEN CONTAINER */
       .container{
-        max-width:960px;
+        width: 1400px;
+        max-width: 98%;
         margin:20px auto;
         background:var(--surface);
         border:1px solid #E4EAF0;
@@ -51,8 +52,7 @@
         position:relative;
       }
       .page-header:after{
-        content:"";
-        position:absolute; left:30px; bottom:0; width:60px; height:4px;
+        content:""; position:absolute; left:30px; bottom:0; width:60px; height:4px;
         background:#7CC4F5; border-radius:4px;
       }
       .page-header h1{ margin:0 0 4px; font-size:20px; font-weight:700; }
@@ -61,17 +61,18 @@
 
       .content-wrap{padding:20px 30px 0}
 
-      /* Step Headers to distribute instructions logically */
       .step-header {
-        font-size: 14px; font-weight: 700; color: var(--navy);
+        font-size: 15px; font-weight: 700; color: var(--navy);
         margin-bottom: 5px; display: flex; align-items: center; gap: 8px;
       }
       .step-num {
-        background: var(--navy); color: #fff; border-radius: 50%; width: 22px; height: 22px;
-        display: flex; align-items: center; justify-content: center; font-size: 12px;
+        background: var(--navy); color: #fff; border-radius: 50%; width: 24px; height: 24px;
+        display: flex; align-items: center; justify-content: center; font-size: 13px;
       }
-      .step-instruction { font-size: 11px; color: var(--muted); margin: 0 0 12px 30px; }
-      .bn { font-family: Kalpurush, sans-serif; color: #4A5568; font-size: 0.95em; }
+      .step-instruction { font-size: 12px; color: var(--muted); margin: 0 0 12px 32px; }
+      
+      /* INCREASED VISIBILITY BENGALI FONT */
+      .bn { font-family: Kalpurush, sans-serif; color: #2C3E50; font-size: 1.05em; font-weight: 500; }
 
       label { display:block; font-weight:650; margin-bottom:4px; font-size:10px; color:#526170; text-transform:uppercase; }
       
@@ -87,41 +88,37 @@
 
       .section-card {
         margin-bottom:20px; border:1px solid var(--line); border-radius:8px;
-        background:#fff; padding: 15px; box-shadow: 0 1px 3px rgba(0,0,0,0.02);
+        background:#fff; padding: 18px; box-shadow: 0 1px 3px rgba(0,0,0,0.02);
       }
       
-      /* Grid adjustments for max horizontal space usage */
-      .details-grid { display:grid; grid-template-columns:repeat(4, 1fr); gap:10px 12px; }
-      .edu-grid { display:grid; grid-template-columns: 2fr 2fr 1fr 1fr 1.5fr; gap:10px; }
+      .details-grid { display:grid; grid-template-columns:repeat(4, 1fr); gap:10px 15px; }
+      .edu-grid { display:grid; grid-template-columns: 2fr 2fr 1fr 1fr 1.5fr; gap:10px 15px; }
       .flex-row { display:flex; gap:10px; align-items:flex-end; }
-      .two-col-grid { display:grid; grid-template-columns: 1fr 1fr; gap:15px; }
+      .two-col-grid { display:grid; grid-template-columns: 1fr 1fr; gap:20px; }
 
+      /* LIKERT EVALUATION TABLE DESIGN */
       table { width:100%; border-collapse:collapse; margin-top: 10px; font-size:13px; border:1px solid var(--line); border-radius:6px; overflow:hidden; }
-      th, td { padding:8px 10px; text-align:left; border-bottom:1px solid #E8EDF2; }
-      th { background:var(--blue-soft); color:var(--navy); font-size:11px; text-transform:uppercase; font-weight:700; border-bottom:2px solid var(--blue); }
-      td:first-child { font-weight:600; color:#273746; }
+      th, td { padding:10px; text-align:left; border-bottom:1px solid #E8EDF2; }
+      th { background:var(--blue-soft); color:var(--navy); font-size:11px; text-transform:uppercase; font-weight:700; border-bottom:2px solid var(--blue); vertical-align: bottom;}
+      td:first-child { font-weight:600; color:#273746; line-height: 1.5; }
       tbody tr:hover { background:#FBFCFD; }
-      .crit-bn { display: block; font-weight: normal; font-size: 11px; color: #555; margin-top: 2px; }
+      .crit-bn { display: block; font-weight: normal; font-size: 11px; color: #555; margin-top: 3px; }
 
-      .scale-grid { display: grid; grid-template-columns: repeat(5, 1fr); gap: 10px; margin-top: 10px; }
-      .scale-item { background: #F8FAFC; border: 1px solid var(--line); padding: 8px; border-radius: 6px; font-size: 11px; text-align: center; }
-      .scale-item strong { display:block; color: var(--navy); font-size: 12px; margin-bottom: 4px; }
+      .scale-grid { display: grid; grid-template-columns: repeat(5, 1fr); gap: 15px; margin-top: 10px; }
+      .scale-item { background: #F8FAFC; border: 1px solid var(--line); padding: 12px; border-radius: 6px; font-size: 12px; text-align: center; }
+      .scale-item strong { display:block; color: var(--navy); font-size: 13px; margin-bottom: 5px; }
       .hl { font-weight: 700; color: var(--blue); }
 
-      .rating-options { display:flex; justify-content:center; align-items:center; gap:10px; }
-      .rating-options label { display:flex; flex-direction:row; align-items:center; gap:3px; margin:0; color:var(--ink); font-size:12px; font-weight:600; cursor:pointer; }
-      .rating-options input { margin:0; transform:scale(1.1); accent-color:var(--blue); cursor:pointer; }
-
-      button { background:var(--blue); color:#fff; border:none; padding:9px 15px; cursor:pointer; border-radius:6px; font-size:12px; font-weight:650; transition:background .2s; }
+      button { background:var(--blue); color:#fff; border:none; padding:9px 18px; cursor:pointer; border-radius:6px; font-size:12px; font-weight:650; transition:background .2s; }
       button:hover { background:#174D7E }
       button:disabled { background:#AEBAC5!important; cursor:not-allowed; }
-      .btn-ack { background: var(--success); font-size: 12px; padding: 8px 15px; margin-top: 15px; display: block; margin-left: auto; margin-right: auto; }
+      .btn-ack { background: var(--success); font-size: 13px; padding: 10px 20px; margin-top: 15px; display: block; margin-left: auto; margin-right: auto; }
       .btn-submit { width:100%; padding:14px; font-size:14px; background:#123B63; margin-top: 10px; }
 
       .status-text { font-size:11px; display:block; margin-top:6px; font-weight:600; }
       .dev-footer { position:absolute; bottom:15px; left:0; width:100%; text-align:center; font-size:10px; color:#8996A3; }
 
-      @media(max-width:850px){
+      @media(max-width:1000px){
         .details-grid { grid-template-columns: repeat(2, 1fr); }
         .edu-grid { grid-template-columns: 1fr 1fr; }
         .scale-grid { grid-template-columns: 1fr; }
@@ -184,48 +181,52 @@
             <div class="step-header"><span class="step-num">4</span> Scaling Description <span class="bn">(রেটিং স্কেল নির্দেশিকা)</span></div>
             <p class="step-instruction">Read and understand the rating scale before evaluating. <span class="bn">(মূল্যায়ন করার আগে রেটিং স্কেলটি পড়ুন এবং বুঝুন।)</span></p>
             <div class="scale-grid">
-              <div class="scale-item"><strong>1 = Unsatisfactory</strong> <span class="bn">(অসন্তোষজনক)</span><br>Performance <span class="hl">does not meet</span> job requirements.</div>
-              <div class="scale-item"><strong>2 = Needs Improvement</strong> <span class="bn">(উন্নতি প্রয়োজন)</span><br>Performance <span class="hl">occasionally meets</span> requirements but needs development.</div>
-              <div class="scale-item"><strong>3 = Meets Expectations</strong> <span class="bn">(প্রত্যাশা পূরণ)</span><br>Performance <span class="hl">consistently meets</span> job requirements.</div>
-              <div class="scale-item"><strong>4 = Exceeds Expectations</strong> <span class="bn">(প্রত্যাশার চেয়ে ভালো)</span><br>Performance <span class="hl">frequently exceeds</span> job requirements.</div>
-              <div class="scale-item"><strong>5 = Outstanding</strong> <span class="bn">(অসাধারণ)</span><br>Exceptional performance <span class="hl">consistently exceeding</span> requirements.</div>
+              <div class="scale-item"><strong>1 = Unsatisfactory <br><span class="bn" style="color:#666; font-size:12px;">(অসন্তোষজনক)</span></strong>Performance <span class="hl">does not meet</span> job requirements. Fails to demonstrate required skills and produces work that does not meet quality standards. <br><span class="bn" style="color:#555; display:block; margin-top:5px;">(কর্মক্ষমতা চাকরির প্রয়োজনীয়তা পূরণ করে না। প্রয়োজনীয় দক্ষতা দেখাতে ব্যর্থ এবং মানের মানদণ্ড পূরণ করে না।)</span></div>
+              <div class="scale-item"><strong>2 = Needs Improvement <br><span class="bn" style="color:#666; font-size:12px;">(উন্নতি প্রয়োজন)</span></strong>Performance <span class="hl">occasionally meets</span> job requirements but needs development. Demonstrates some required skills but needs improvement in others. <br><span class="bn" style="color:#555; display:block; margin-top:5px;">(মাঝে মাঝে চাকরির প্রয়োজনীয়তা পূরণ করে তবে উন্নয়ন প্রয়োজন। কিছু দক্ষতা দেখায় কিন্তু অন্যান্য ক্ষেত্রে উন্নতি প্রয়োজন।)</span></div>
+              <div class="scale-item"><strong>3 = Meets Expectations <br><span class="bn" style="color:#666; font-size:12px;">(প্রত্যাশা পূরণ)</span></strong>Performance <span class="hl">consistently meets</span> job requirements. Demonstrates required skills and produces work that meets quality standards. <br><span class="bn" style="color:#555; display:block; margin-top:5px;">(ধারাবাহিকভাবে চাকরির প্রয়োজনীয়তা পূরণ করে। প্রয়োজনীয় দক্ষতা প্রদর্শন করে এবং গুণগত মান সম্পন্ন কাজ করে।)</span></div>
+              <div class="scale-item"><strong>4 = Exceeds Expectations <br><span class="bn" style="color:#666; font-size:12px;">(প্রত্যাশার চেয়ে ভালো)</span></strong>Performance <span class="hl">frequently exceeds</span> job requirements. Demonstrates strong skills, initiative, and consistently produces high-quality work. <br><span class="bn" style="color:#555; display:block; margin-top:5px;">(প্রায়শই চাকরির প্রয়োজনীয়তা অতিক্রম করে। দৃঢ় দক্ষতা, উদ্যোগ দেখায় এবং ধারাবাহিকভাবে উচ্চ-মানের কাজ করে।)</span></div>
+              <div class="scale-item"><strong>5 = Outstanding <br><span class="bn" style="color:#666; font-size:12px;">(অসাধারণ)</span></strong>Exceptional performance <span class="hl">consistently exceeding</span> job requirements. Demonstrates exceptional skills, initiative, and produces work of the highest quality. <br><span class="bn" style="color:#555; display:block; margin-top:5px;">(অসাধারণ কর্মক্ষমতা ধারাবাহিকভাবে চাকরির প্রয়োজনীয়তা অতিক্রম করে। ব্যতিক্রমী দক্ষতা, উদ্যোগ প্রদর্শন করে এবং সর্বোচ্চ মানের কাজ করে।)</span></div>
             </div>
-            <button type="button" id="btnAck" class="btn-ack" onclick="acknowledgeScale()">I have read and understand the rating scale</button>
+            <button type="button" id="btnAck" class="btn-ack" onclick="acknowledgeScale()">Scale Acknowledged ✓</button>
           </div>
             
-          <!-- STEP 5: Rating -->
+          <!-- STEP 5: Rating Likert Scale -->
           <fieldset id="evaluationCriteriaBlock" disabled style="border:0; padding:0; margin:0; opacity:0.4; pointer-events:none; transition:opacity 0.3s;">
             <div class="section-card">
               <div class="step-header"><span class="step-num">5</span> Provide Evaluation Rating <span class="bn">(মূল্যায়ন রেটিং প্রদান)</span></div>
-              <p class="step-instruction">Provide a rating for each criterion. Do not leave any blank. <span class="bn">(প্রতিটি মানদণ্ডের জন্য রেটিং দিন। কোনো ঘর ফাঁকা রাখবেন না।)</span></p>
+              <p class="step-instruction">Provide a rating for each criterion using the scale above. Do not leave any blank. <span class="bn">(উপরের স্কেল অনুযায়ী রেটিং দিন। কোনো ঘর ফাঁকা রাখবেন না।)</span></p>
               <table>
                 <thead>
                   <tr>
-                    <th>Criteria <span class="bn" style="text-transform:none; font-size:10px;">(মানদণ্ড)</span></th>
-                    <th style="width: 220px; text-align: center;">Rating (1 to 5)</th>
+                    <th style="width: 35%;">Criteria <span class="bn" style="text-transform:none; font-size:12px;">(মানদণ্ড)</span></th>
+                    <th style="width: 13%; text-align: center;">1<br><span style="font-size:9px; font-weight:normal;">Unsatisfactory</span></th>
+                    <th style="width: 13%; text-align: center;">2<br><span style="font-size:9px; font-weight:normal;">Needs Imprv.</span></th>
+                    <th style="width: 13%; text-align: center;">3<br><span style="font-size:9px; font-weight:normal;">Meets Expect.</span></th>
+                    <th style="width: 13%; text-align: center;">4<br><span style="font-size:9px; font-weight:normal;">Exceeds Exp.</span></th>
+                    <th style="width: 13%; text-align: center;">5<br><span style="font-size:9px; font-weight:normal;">Outstanding</span></th>
                   </tr>
                 </thead>
                 <tbody id="criteriaTableBody">
-                  <tr><td colspan="2" style="text-align: center; color: #888; font-style: italic;">Search for an employee to load criteria.</td></tr>
+                  <tr><td colspan="6" style="text-align: center; color: #888; font-style: italic;">Search for an employee to load criteria.</td></tr>
                 </tbody>
               </table>
             </div>
 
-            <!-- STEP 6: Comment & Exceptional Value -->
+            <!-- STEP 6: Comment & Exceptional Value Segregation -->
             <div class="section-card">
               <div class="step-header"><span class="step-num">6</span> Comments & Exceptional Contribution <span class="bn">(মন্তব্য ও ব্যতিক্রমী অবদান)</span></div>
-              <p class="step-instruction">Provide brief justification. Share if the employee added exceptional value beyond duty. <span class="bn">(সংক্ষিপ্ত যৌক্তিকতা প্রদান করুন। কর্মী ব্যতিক্রমী অবদান রাখলে তা উল্লেখ করুন।)</span></p>
-              
               <div class="two-col-grid">
-                <div>
-                  <label>Supervisor Remarks <span class="bn" style="text-transform:none">(সুপারভাইজারের মন্তব্য)</span> *</label>
+                <div style="background: #F8FAFC; border: 1px solid var(--line); padding: 15px; border-radius: 8px;">
+                  <label style="font-size:12px; color:var(--navy);">Supervisor Remarks (Regular Work) <span class="bn" style="text-transform:none; font-size:13px;">/ সুপারভাইজারের মন্তব্য (নিয়মিত কাজ)</span> *</label>
+                  <p style="font-size:11px; color:var(--muted); margin: 4px 0 10px 0;">Comment strictly about the employee's regular work performance based on the criteria above.</p>
                   <textarea id="supervisorRemarks" rows="3" required placeholder="Provide brief justification for the scores..."></textarea>
                 </div>
-                <div>
-                  <label style="color:var(--success);">Exceptional Value / Process Enhancement <span class="bn" style="text-transform:none">(ব্যতিক্রমী অবদান - ঐচ্ছিক)</span></label>
+                <div style="background: #F4FBF7; border: 1px solid #D1E7DD; padding: 15px; border-radius: 8px;">
+                  <label style="font-size:12px; color:var(--success);">Exceptional Value (Beyond Duty) <span class="bn" style="text-transform:none; font-size:13px;">/ ব্যতিক্রমী অবদান (দায়িত্বের বাইরে)</span></label>
+                  <p style="font-size:11px; color:var(--muted); margin: 4px 0 10px 0;">Comment ONLY if the employee did anything exceptional beyond their regular duties that added value to the institution.</p>
                   <textarea id="exceptionalContribution" rows="2" placeholder="Did they go beyond their duty area? Document it here..."></textarea>
-                  <div style="margin-top: 6px;">
-                    <label>Supporting Document (PDF Only, Max 1 File)</label>
+                  <div style="margin-top: 8px;">
+                    <label style="color:#555;">Supporting Document (Optional, PDF Only, Max 1 File)</label>
                     <input type="file" id="exceptionalDoc" accept="application/pdf">
                   </div>
                 </div>
@@ -334,7 +335,7 @@
           const evalBlock = document.getElementById('evaluationCriteriaBlock');
           evalBlock.disabled = true; evalBlock.style.opacity = "0.4"; evalBlock.style.pointerEvents = "none";
           const ackBtn = document.getElementById('btnAck');
-          ackBtn.innerText = "I have read and understand the rating scale"; ackBtn.style.background = "var(--success)"; ackBtn.disabled = false;
+          ackBtn.innerText = "I have read and understand the rating scale"; ackBtn.style.background = "var(--navy)"; ackBtn.disabled = false;
         } else {
           document.getElementById('searchMsg').innerText = data ? data.error : "Failed to load.";
           document.getElementById('searchMsg').style.color = "var(--danger)";
@@ -354,6 +355,7 @@
         ackBtn.innerText = "Scale Acknowledged ✓"; ackBtn.style.background = "#555"; ackBtn.disabled = true;
       }
 
+      // BUILDS THE NEW PROFESSIONAL LIKERT SCALE GRID
       function buildCriteriaTable(criteriaArr) {
         const tbody = document.getElementById('criteriaTableBody');
         tbody.innerHTML = ''; 
@@ -363,21 +365,14 @@
           let bnText = parts.length > 1 ? "(" + parts[1] : "";
 
           const row = document.createElement('tr');
-          const tdText = document.createElement('td');
-          tdText.innerHTML = `${enText} <span class="crit-bn bn">${bnText}</span>`;
-          
-          const tdRating = document.createElement('td');
-          tdRating.innerHTML = `
-            <div class="rating-options">
-              <label><input type="radio" name="score_${index}" value="1" required>1</label>
-              <label><input type="radio" name="score_${index}" value="2">2</label>
-              <label><input type="radio" name="score_${index}" value="3">3</label>
-              <label><input type="radio" name="score_${index}" value="4">4</label>
-              <label><input type="radio" name="score_${index}" value="5">5</label>
-            </div>
+          row.innerHTML = `
+            <td>${enText} <br><span class="crit-bn bn">${bnText}</span></td>
+            <td style="text-align:center; vertical-align:middle;"><input type="radio" name="score_${index}" value="1" required style="transform: scale(1.3);"></td>
+            <td style="text-align:center; vertical-align:middle;"><input type="radio" name="score_${index}" value="2" style="transform: scale(1.3);"></td>
+            <td style="text-align:center; vertical-align:middle;"><input type="radio" name="score_${index}" value="3" style="transform: scale(1.3);"></td>
+            <td style="text-align:center; vertical-align:middle;"><input type="radio" name="score_${index}" value="4" style="transform: scale(1.3);"></td>
+            <td style="text-align:center; vertical-align:middle;"><input type="radio" name="score_${index}" value="5" style="transform: scale(1.3);"></td>
           `;
-          row.appendChild(tdText);
-          row.appendChild(tdRating);
           tbody.appendChild(row);
         });
       }
