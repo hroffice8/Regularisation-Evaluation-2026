@@ -111,11 +111,17 @@
       .scale-item strong { display:block; color: var(--navy); font-size: 13px; margin-bottom: 5px; }
       .hl { font-weight: 700; color: var(--blue); }
 
+      .warning-banner {
+        background: #FFF8E8; color: #8A5A00; padding: 15px; border-radius: 8px; border: 1px solid #F0D99A;
+        margin: 20px 0 15px 0; font-size: 15px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 6px; text-align: center;
+      }
+
       button { background:var(--blue); color:#fff; border:none; padding:9px 18px; cursor:pointer; border-radius:6px; font-size:12px; font-weight:650; transition:background .2s; }
       button:hover { background:#174D7E }
       button:disabled { background:#AEBAC5!important; cursor:not-allowed; }
       .btn-ack { background: var(--success); font-size: 13px; padding: 10px 20px; margin-top: 15px; display: block; margin-left: auto; margin-right: auto; }
-      .btn-submit { width:100%; padding:14px; font-size:14px; background:#123B63; margin-top: 10px; }
+      .btn-submit { width:100%; padding:16px; font-size:16px; font-weight: 700; background:#123B63; margin-top: 10px; border-radius: 8px;}
+      .btn-submit:hover{background:#0D2F4F}
 
       .status-text { font-size:11px; display:block; margin-top:6px; font-weight:600; }
       .dev-footer { position:absolute; bottom:15px; left:0; width:100%; text-align:center; font-size:10px; color:#8996A3; }
@@ -230,7 +236,7 @@
                   <label style="font-size:12px; color:var(--success);">Exceptional Value (Beyond Duty) <span class="bn" style="text-transform:none; font-size:14px;">/ ব্যতিক্রমী অবদান (দায়িত্বের বাইরে)</span></label>
                   <p style="font-size:11.5px; color:var(--muted); margin: 6px 0 10px 0; line-height: 1.5;">
                     Comment ONLY if the employee did something exceptional <strong>beyond their regular assigned duties</strong> (e.g., created a new model, introduced a better process) that added distinct value to the institution. <em>Do not write here if they just performed their regular JD extraordinarily well.</em><br>
-                    <span class="bn" style="color:#555; display:block; margin-top:4px; font-size:13.5px;">(শুধুমাত্র তখনই মন্তব্য করুন যদি কর্মী তার <strong>নিয়মিত দায়িত্বের বাইরে গিয়ে</strong> প্রতিষ্ঠানের জন্য ব্যতিক্রমী বা উদ্ভাবনী কিছু করে থাকেন (যেমন: নতুন কোনো মডেল বা প্রক্রিয়া তৈরি করা) যা প্রতিষ্ঠানের মান বৃদ্ধি করেছে। শুধুমাত্র নিজের কাজ খুব ভালোভাবে করার জন্য এখানে কিছু লিখবেন না।)</span>
+                    <span class="bn" style="color:#555; display:block; margin-top:4px; font-size:13.5px;">(শুধুমাত্র তখনই মন্তব্য করুন যদি কর্মী তার <strong>নিয়মিত দায়িত্বের বাইরে গিয়ে</strong> প্রতিষ্ঠানের জন্য ব্যতিক্রমী বা উদ্ভাবনী কিছু করে থাকেন (যেমন: নতুন কোনো মডেল বা প্রক্রিয়া তৈরি করা) যা প্রতিষ্ঠানের মান বৃদ্ধি করেছে। <span style="color: red; font-weight: bold;">শুধুমাত্র নিজের কাজ খুব ভালোভাবে করে এজন্য এখানে কিছু লিখবেন না।</span>)</span>
                   </p>
                   <textarea id="exceptionalContribution" rows="2" placeholder="Describe the exceptional contribution or model..."></textarea>
                   <div style="margin-top: 8px;">
@@ -279,7 +285,15 @@
           <!-- STEP 9: Final Submission -->
           <div style="margin-top: 20px;">
             <div class="step-header"><span class="step-num">9</span> Final Submission <span class="bn">(চূড়ান্ত সাবমিশন)</span></div>
-            <p class="step-instruction">Submit the evaluation. Ratings cannot be changed after submission. <span class="bn">(সাবমিট করার পর রেটিং পরিবর্তন করা যাবে না।)</span></p>
+            
+            <div class="warning-banner">
+              <div style="display: flex; align-items: center; justify-content: center; gap: 8px;">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"></path><line x1="12" y1="9" x2="12" y2="13"></line><line x1="12" y1="17" x2="12.01" y2="17"></line></svg>
+                <strong>WARNING: Ratings cannot be changed after submission.</strong>
+              </div>
+              <span class="bn" style="color:inherit; font-size: 16px; font-weight: 600; margin-top: 3px;">(সাবমিট করার পর রেটিং পরিবর্তন করা যাবে না।)</span>
+            </div>
+            
             <button type="submit" id="submitBtn" class="btn-submit" disabled>Submit Final Evaluation</button>
           </div>
 
