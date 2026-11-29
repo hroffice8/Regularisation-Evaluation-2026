@@ -298,7 +298,7 @@
             <!-- STEP 7: Evaluator ID Verify -->
             <div class="section-card" style="margin-bottom:0;">
               <div class="step-header"><span class="step-num">7</span> Evaluator ID Verify <span class="bn">(আপনার আইডি যাচাই)</span></div>
-              <p class="step-instruction">Verify your identity using your official ID. <span class="bn">(অফিশিয়াল আইডি ব্যবহার করে পরিচয় যাচাই করুন।)</span></p>
+              <p class="step-instruction">Verify your identity using your official ID. Only the assigned supervisor of this employee can perform the evaluation. <span class="bn">(অফিশিয়াল আইডি ব্যবহার করে পরিচয় যাচাই করুন। শুধুমাত্র সংশ্লিষ্ট সুপারভাইজার এই মূল্যায়ন করতে পারবেন।)</span></p>
               <div class="flex-row">
                 <input type="text" id="evaluatorIdInput" placeholder="Enter ID" required style="max-width: 150px;">
                 <button type="button" onclick="fetchEvaluatorInfo()" id="btnFetchEval">Verify</button>
@@ -315,9 +315,9 @@
             <!-- STEP 8: Email Verify -->
             <div class="section-card" style="margin-bottom:0;">
               <div class="step-header"><span class="step-num">8</span> Evaluator Email Verify <span class="bn">(ইমেইল যাচাইকরণ)</span></div>
-              <p class="step-instruction">Verify your email. A PDF copy will be sent here. <span class="bn">(ইমেইল যাচাই করুন। এখানে পিডিএফ কপি পাঠানো হবে।)</span></p>
+              <p class="step-instruction">Your official email is filled in automatically after ID verification and cannot be changed. A PDF copy will be sent here. If the email is incorrect or you face any problem with the form, please contact HR: Md. Nadim Hossain, +8801847334930, Ext. 65187. <span class="bn">(আইডি যাচাইয়ের পর আপনার অফিশিয়াল ইমেইল স্বয়ংক্রিয়ভাবে আসবে, পরিবর্তন করা যাবে না। এখানে পিডিএফ কপি পাঠানো হবে। ইমেইল ভুল হলে বা ফর্মে কোনো সমস্যা হলে এইচআর-এর সাথে যোগাযোগ করুন।)</span></p>
               <div class="flex-row" style="margin-bottom: 10px;">
-                <input type="email" id="supervisorEmail" required placeholder="Official Email">
+                <input type="email" id="supervisorEmail" required readonly class="readonly-field" placeholder="Auto-filled after ID verification">
                 <button type="button" style="background:var(--ink);" id="btnSendOtp" onclick="sendOtp()">Send OTP</button>
               </div>
               <div class="flex-row" id="otpVerifyGroup" style="display:none;">
@@ -523,12 +523,15 @@
         const btn = document.getElementById('btnFetchEval'); const msg = document.getElementById('evalMsg');
         btn.innerText = "Verifying..."; btn.disabled = true; msg.innerText = "";
         
-        callBackend('getEvaluator', { evalId: evalId }).then(info => {
+        const empIdForEval = document.getElementById('empId').value;
+        if (!empIdForEval) { btn.innerText = "Verify"; btn.disabled = false; return alert("Please search the employee first."); }
+        callBackend('getEvaluator', { evalId: evalId, employeeId: empIdForEval }).then(info => {
           btn.innerText = "Verify"; btn.disabled = false;
           if (info && !info.error) {
             document.getElementById('evaluatorName').value = info.name;
             document.getElementById('evaluatorDesignation').value = info.designation;
             document.getElementById('evaluatorDepartment').value = info.department;
+            document.getElementById('supervisorEmail').value = info.email || '';
             document.getElementById('evaluatorDetailsBox').style.display = "grid";
             document.getElementById('evaluatorIdInput').readOnly = true; document.getElementById('evaluatorIdInput').classList.add("readonly-field");
             btn.style.display = "none";
@@ -543,11 +546,11 @@
 
       function sendOtp() {
         const email = document.getElementById('supervisorEmail').value;
-        if (!email) return alert("Please enter your official email first.");
+        if (!email) return alert("Please verify your Evaluator ID first. Your official email will be filled in automatically.");
         const btn = document.getElementById('btnSendOtp');
         btn.innerText = "Sending..."; btn.disabled = true; document.getElementById('otpMsg').innerText = "";
         
-        callBackend('sendOtp', { email: email }).then(res => {
+        callBackend('sendOtp', { email: email, employeeId: document.getElementById('empId').value }).then(res => {
           if (res && res.success) {
             document.getElementById('otpMsg').innerText = "OTP sent to " + email; document.getElementById('otpMsg').style.color = "var(--success)";
             document.getElementById('otpVerifyGroup').style.display = "flex"; btn.innerText = "Resend OTP";
@@ -617,7 +620,8 @@
           scores: scores,
           supervisorRemarks: document.getElementById('supervisorRemarks').value,
           exceptionalContribution: document.getElementById('exceptionalContribution').value,
-          supervisorEmail: document.getElementById('supervisorEmail').value
+          supervisorEmail: document.getElementById('supervisorEmail').value,
+          evaluatorId: document.getElementById('evaluatorIdInput').value
         };
 
         const fileInput = document.getElementById('exceptionalDoc');
