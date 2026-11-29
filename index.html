@@ -92,6 +92,11 @@
       }
       
       .details-grid { display:grid; grid-template-columns:repeat(4, 1fr); gap:10px 15px; }
+      .edu-top { display:grid; grid-template-columns: 1fr 1fr; gap:10px 15px; margin-bottom:10px; }
+      .edu-top select, .edu-top input { width:100%; }
+      .edu-status { background:#EEF4FA; border:1px solid #D9E1E8; border-radius:8px; padding:10px 12px; margin-bottom:12px; font-size:13px; display:flex; flex-wrap:wrap; gap:10px; align-items:center; justify-content:space-between; }
+      .btn-edu { background:var(--navy); color:#fff; border:none; border-radius:6px; padding:7px 14px; cursor:pointer; font-size:13px; }
+      .btn-edu-light { background:#fff; color:var(--navy); border:1px solid var(--navy); }
       .edu-grid { display:grid; grid-template-columns: 2fr 2fr 1fr 1fr 1.5fr; gap:10px 15px; }
       .flex-row { display:flex; gap:10px; align-items:flex-end; }
       .two-col-grid { display:grid; grid-template-columns: 1fr 1fr; gap:20px; }
@@ -175,12 +180,53 @@
           <div class="section-card">
             <div class="step-header"><span class="step-num">3</span> Highest Education Details <span class="bn">(সর্বোচ্চ শিক্ষাগত যোগ্যতা)</span></div>
             <p class="step-instruction">Accurately complete the educational qualification. Enter 'N/A' if not applicable. <span class="bn">(শিক্ষাগত যোগ্যতা নির্ভুলভাবে পূরণ করুন। প্রযোজ্য না হলে 'N/A' লিখুন।)</span></p>
+            <div id="eduStatusBox" class="edu-status" style="display:none;">
+              <span id="eduStatusText"></span>
+              <button type="button" id="btnEduUpdate" class="btn-edu" onclick="startEduUpdate()" style="display:none;">Update Education <span class="bn">(হালনাগাদ করুন)</span></button>
+              <button type="button" id="btnEduCancel" class="btn-edu btn-edu-light" onclick="cancelEduUpdate()" style="display:none;">Cancel Update <span class="bn">(বাতিল)</span></button>
+            </div>
+            <input type="hidden" id="eduUpdated" value="false">
+            <div class="edu-top">
+              <div><label>Education Level</label>
+                <select id="eduLevel" required>
+                  <option value="">-- Select level (স্তর নির্বাচন করুন) --</option>
+                  <option>Below SSC</option>
+                  <option>SSC / Dakhil / Equivalent</option>
+                  <option>HSC / Alim / Equivalent</option>
+                  <option>Diploma (after SSC)</option>
+                  <option>Bachelor / Fazil / Equivalent</option>
+                  <option>Masters / Kamil / Equivalent</option>
+                </select></div>
+              <div><label>Completion Status</label>
+                <select id="eduCompletion" required>
+                  <option value="">-- Select (নির্বাচন করুন) --</option>
+                  <option>Completed</option>
+                  <option>Ongoing / Result awaited</option>
+                </select></div>
+            </div>
             <div class="edu-grid">
               <div><label>Degree Name</label><input type="text" id="eduDegree" required placeholder="e.g. B.Sc"></div>
               <div><label>Institution/Board</label><input type="text" id="eduInstitution" required placeholder="e.g. Dhaka Board"></div>
               <div><label>Group/Major</label><input type="text" id="eduMajor" required placeholder="e.g. Science"></div>
               <div><label>Passing Year</label><input type="text" id="eduYear" required placeholder="e.g. 2018"></div>
               <div><label>Result</label><input type="text" id="eduResult" required placeholder="e.g. GPA 5.0"></div>
+            </div>
+          </div>
+
+          <!-- STEP 3B: Driving Licence (Drivers only) -->
+          <div class="section-card" id="licenceCard" style="display:none;">
+            <div class="step-header"><span class="step-num">3B</span> Driving Licence Information <span class="bn">(ড্রাইভিং লাইসেন্সের তথ্য)</span></div>
+            <p class="step-instruction">For Drivers only. Please provide the current driving licence details. <span class="bn">(শুধুমাত্র ড্রাইভারদের জন্য। বর্তমান ড্রাইভিং লাইসেন্সের তথ্য দিন।)</span></p>
+            <div class="edu-top" style="grid-template-columns: 1fr 1fr 1fr;">
+              <div><label>Licence Category</label>
+                <select id="licenceCategory">
+                  <option value="">-- Select (নির্বাচন করুন) --</option>
+                  <option>Light</option>
+                  <option>Medium</option>
+                  <option>Heavy</option>
+                </select></div>
+              <div><label>Issue Date</label><input type="date" id="licenceIssue"></div>
+              <div><label>Expiry Date</label><input type="date" id="licenceExpiry"></div>
             </div>
           </div>
 
@@ -353,6 +399,9 @@
           document.getElementById('empJoiningDate').value = data.joiningDate;
           document.getElementById('empTenure').value = data.tenure || "N/A"; 
           
+          setupEducation(data.education);
+          setupLicence(data.isDriver, data.licence);
+
           currentCriteriaList = data.criteria;
           buildCriteriaTable(data.criteria);
           
@@ -367,6 +416,71 @@
           document.getElementById('searchMsg').innerText = data ? data.error : "Failed to load.";
           document.getElementById('searchMsg').style.color = "var(--danger)";
           resetTopLevelForm();
+        }
+      }
+
+      const EDU_FIELDS = ['eduLevel','eduCompletion','eduDegree','eduInstitution','eduMajor','eduYear','eduResult'];
+      const EDU_KEYS = { eduLevel:'level', eduCompletion:'completion', eduDegree:'degree', eduInstitution:'institution', eduMajor:'group', eduYear:'year', eduResult:'result' };
+      let loadedEducation = null;
+
+      function setEduLocked(locked) {
+        EDU_FIELDS.forEach(f => {
+          const el = document.getElementById(f);
+          if (el.tagName === 'SELECT') { el.style.pointerEvents = locked ? 'none' : 'auto'; el.tabIndex = locked ? -1 : 0; }
+          else el.readOnly = locked;
+          el.classList.toggle('readonly-field', locked);
+        });
+      }
+      function fillEdu(edu) {
+        EDU_FIELDS.forEach(f => { document.getElementById(f).value = edu ? (edu[EDU_KEYS[f]] || '') : ''; });
+      }
+      function setupEducation(edu) {
+        loadedEducation = (edu && (edu.level || edu.degree)) ? edu : null;
+        const box = document.getElementById('eduStatusBox');
+        box.style.display = 'flex';
+        document.getElementById('btnEduCancel').style.display = 'none';
+        if (loadedEducation) {
+          fillEdu(loadedEducation);
+          setEduLocked(true);
+          document.getElementById('eduUpdated').value = 'false';
+          document.getElementById('eduStatusText').innerHTML = 'Education information has been filled in from HR records. If it is outdated or incorrect, click <b>Update Education</b> and enter the new information. <span class="bn">(এইচআর রেকর্ড থেকে শিক্ষাগত তথ্য দেওয়া হয়েছে। তথ্য পুরনো বা ভুল হলে "Update Education" চাপুন ও নতুন তথ্য দিন।)</span>';
+          document.getElementById('btnEduUpdate').style.display = 'inline-block';
+        } else {
+          fillEdu(null);
+          setEduLocked(false);
+          document.getElementById('eduUpdated').value = 'true';
+          document.getElementById('eduStatusText').innerHTML = 'No education record found in HR records. Please enter the employee\'s highest education. <span class="bn">(এইচআর রেকর্ডে শিক্ষাগত তথ্য নেই। কর্মীর সর্বোচ্চ শিক্ষাগত যোগ্যতা লিখুন।)</span>';
+          document.getElementById('btnEduUpdate').style.display = 'none';
+        }
+      }
+      function startEduUpdate() {
+        fillEdu(null);
+        setEduLocked(false);
+        document.getElementById('eduUpdated').value = 'true';
+        document.getElementById('btnEduUpdate').style.display = 'none';
+        document.getElementById('btnEduCancel').style.display = 'inline-block';
+        document.getElementById('eduStatusText').innerHTML = 'Enter the updated education information below. The previous record will be kept for HR. <span class="bn">(নিচে হালনাগাদ শিক্ষাগত তথ্য লিখুন। আগের তথ্য এইচআর-এর জন্য সংরক্ষিত থাকবে।)</span>';
+        document.getElementById('eduLevel').focus();
+      }
+      function cancelEduUpdate() { setupEducation(loadedEducation); }
+
+      function toIsoDate(s) {
+        if (!s) return '';
+        const m = String(s).match(/^(\d{1,2})-(\d{1,2})-(\d{4})$/);
+        return m ? `${m[3]}-${m[2].padStart(2,'0')}-${m[1].padStart(2,'0')}` : s;
+      }
+      let currentIsDriver = false;
+      function setupLicence(isDriver, lic) {
+        currentIsDriver = !!isDriver;
+        document.getElementById('licenceCard').style.display = currentIsDriver ? 'block' : 'none';
+        ['licenceCategory','licenceIssue','licenceExpiry'].forEach(f => {
+          const el = document.getElementById(f);
+          el.required = currentIsDriver; el.value = '';
+        });
+        if (currentIsDriver && lic) {
+          document.getElementById('licenceCategory').value = lic.category || '';
+          document.getElementById('licenceIssue').value = toIsoDate(lic.issueDate);
+          document.getElementById('licenceExpiry').value = toIsoDate(lic.expiryDate);
         }
       }
 
@@ -489,6 +603,13 @@
           eduMajor: document.getElementById('eduMajor').value,
           eduYear: document.getElementById('eduYear').value,
           eduResult: document.getElementById('eduResult').value,
+          eduLevel: document.getElementById('eduLevel').value,
+          eduCompletion: document.getElementById('eduCompletion').value,
+          eduUpdated: document.getElementById('eduUpdated').value === 'true',
+          isDriver: currentIsDriver,
+          licenceCategory: currentIsDriver ? document.getElementById('licenceCategory').value : '',
+          licenceIssue: currentIsDriver ? document.getElementById('licenceIssue').value : '',
+          licenceExpiry: currentIsDriver ? document.getElementById('licenceExpiry').value : '',
           evaluatorName: document.getElementById('evaluatorName').value,
           evaluatorDesignation: document.getElementById('evaluatorDesignation').value,
           evaluatorDepartment: document.getElementById('evaluatorDepartment').value,
