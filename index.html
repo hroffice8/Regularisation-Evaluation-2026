@@ -130,6 +130,12 @@
       .btn-ack { background: var(--success); font-size: 13px; padding: 10px 20px; margin-top: 15px; display: block; margin-left: auto; margin-right: auto; }
       .btn-submit { width:100%; padding:16px; font-size:16px; font-weight: 700; background:#123B63; margin-top: 10px; border-radius: 8px;}
       .btn-submit:hover{background:#0D2F4F}
+      .btn-submit:disabled { background:#9AA7B4; cursor:not-allowed; }
+      .ack-box { display:flex; align-items:flex-start; gap:10px; background:#FFFBEB; border:1px solid #FDE68A; border-radius:8px; padding:12px 14px; margin-top:10px; cursor:pointer; }
+      .ack-box.checked { background:#ECFDF3; border-color:#A7F3D0; }
+      .ack-box input { width:18px; height:18px; margin:2px 0 0 0; flex:0 0 auto; cursor:pointer; accent-color:#15803D; }
+      .ack-box label { margin:0; text-transform:none; letter-spacing:normal; font-size:13.5px; font-weight:600; color:#4A3B0A; cursor:pointer; line-height:1.5; }
+      .ack-box.checked label { color:#166534; }
 
       .status-text { font-size:11px; display:block; margin-top:6px; font-weight:600; }
       .dev-footer { position:absolute; bottom:15px; left:0; width:100%; text-align:center; font-size:10px; color:#8996A3; }
@@ -355,6 +361,11 @@
               <span class="bn" style="color:inherit; font-size: 16px; font-weight: 600; margin-top: 3px;">(সাবমিট করার পর রেটিং পরিবর্তন করা যাবে না।)</span>
             </div>
             
+            <div class="ack-box" id="ackBox">
+              <input type="checkbox" id="finalAck">
+              <label for="finalAck">I have reviewed the employee information, education and ratings above, and I understand that this evaluation cannot be changed after submission. <span class="bn">(আমি উপরের কর্মীর তথ্য, শিক্ষাগত যোগ্যতা ও রেটিং যাচাই করেছি এবং আমি বুঝেছি যে সাবমিট করার পর এই মূল্যায়ন পরিবর্তন করা যাবে না।)</span></label>
+            </div>
+
             <button type="submit" id="submitBtn" class="btn-submit" disabled>Submit Final Evaluation</button>
           </div>
 
@@ -620,7 +631,7 @@
           if (isValid === true) {
             isOtpVerified = true;
             document.getElementById('otpMsg').innerText = "Email Verified! ✓"; document.getElementById('otpMsg').style.color = "var(--success)";
-            document.getElementById('submitBtn').disabled = false;
+            syncSubmitBtn();
             document.getElementById('otpInput').disabled = true; document.getElementById('btnVerifyOtp').disabled = true;
             document.getElementById('supervisorEmail').readOnly = true; document.getElementById('supervisorEmail').classList.add("readonly-field");
           } else {
@@ -629,10 +640,18 @@
         });
       }
 
+      function syncSubmitBtn() {
+        const ack = document.getElementById('finalAck');
+        document.getElementById('ackBox').classList.toggle('checked', ack.checked);
+        document.getElementById('submitBtn').disabled = !(isOtpVerified && ack.checked);
+      }
+      document.getElementById('finalAck').addEventListener('change', syncSubmitBtn);
+
       function submitData() {
         if (!isEvaluatorVerified) return alert("Please Verify Your Identity before submitting.");
         if (!isOtpVerified) return alert("Please complete Email verification before submitting.");
         if (eduPending()) { document.getElementById('eduStatusBox').scrollIntoView({behavior:'smooth',block:'center'}); return alert("Please confirm the education information (click 'Information is correct') or update it before submitting."); }
+        if (!document.getElementById('finalAck').checked) { document.getElementById('ackBox').scrollIntoView({behavior:'smooth',block:'center'}); return alert("Please tick the confirmation box before submitting."); }
         if (licPending()) { document.getElementById('licStatusBox').scrollIntoView({behavior:'smooth',block:'center'}); return alert("Please confirm the driving licence information or change it before submitting."); }
 
         const btn = document.getElementById('submitBtn');
@@ -724,6 +743,7 @@
             if (!shown($('otpVerifyGroup'))) return $('btnSendOtp');
             return val('otpInput') ? $('btnVerifyOtp') : $('otpInput');
           }
+          if (!$('finalAck').checked) return $('finalAck');
           return $('submitBtn');
         }
         const ar = document.createElement('div');
