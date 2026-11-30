@@ -96,6 +96,9 @@
       .edu-top select, .edu-top input { width:100%; }
       .edu-status { background:#EEF4FA; border:1px solid #D9E1E8; border-radius:8px; padding:10px 12px; margin-bottom:12px; font-size:13px; display:flex; flex-wrap:wrap; gap:10px; align-items:center; justify-content:space-between; }
       .btn-edu { background:var(--navy); color:#fff; border:none; border-radius:6px; padding:7px 14px; cursor:pointer; font-size:13px; }
+      .btn-edu-ok { background:#15803D; }
+      .btn-edu .bn { color:inherit; opacity:.9; }
+      .edu-status.ok { background:#ECFDF3; border-color:#A7F3D0; color:#166534; }
       .btn-edu-light { background:#fff; color:var(--navy); border:1px solid var(--navy); }
       .edu-grid { display:grid; grid-template-columns: 2fr 2fr 1fr 1fr 1.5fr; gap:10px 15px; }
       .flex-row { display:flex; gap:10px; align-items:flex-end; }
@@ -138,8 +141,7 @@
         .two-col-grid { grid-template-columns: 1fr; }
       }
       /* ---- Next-step arrow ---- */
-      #nsArrow { position:absolute; z-index:1000; pointer-events:none; width:40px; height:26px; display:none; transition: left .25s, top .25s; }
-      #nsArrow.ns-top { transform: rotate(90deg); }
+      #nsArrow { position:absolute; z-index:1000; pointer-events:none; width:36px; height:24px; display:none; transition: left .25s, top .25s; }
       #nsArrow svg { display:block; animation: nsPoint .9s ease-in-out infinite; filter: drop-shadow(0 1px 1px rgba(0,0,0,.2)); }
       @keyframes nsPoint { 0%,100% { transform: translateX(-7px); } 50% { transform: translateX(0); } }
     </style>
@@ -187,10 +189,14 @@
             <p class="step-instruction">Accurately complete the educational qualification. Enter 'N/A' if not applicable. <span class="bn">(শিক্ষাগত যোগ্যতা নির্ভুলভাবে পূরণ করুন। প্রযোজ্য না হলে 'N/A' লিখুন।)</span></p>
             <div id="eduStatusBox" class="edu-status" style="display:none;">
               <span id="eduStatusText"></span>
+              <span style="display:flex;gap:8px;flex-wrap:wrap;">
+              <button type="button" id="btnEduConfirm" class="btn-edu btn-edu-ok" onclick="confirmEdu()" style="display:none;">&#10003; Information is correct <span class="bn">(তথ্য সঠিক)</span></button>
               <button type="button" id="btnEduUpdate" class="btn-edu" onclick="startEduUpdate()" style="display:none;">Update Education <span class="bn">(হালনাগাদ করুন)</span></button>
               <button type="button" id="btnEduCancel" class="btn-edu btn-edu-light" onclick="cancelEduUpdate()" style="display:none;">Cancel Update <span class="bn">(বাতিল)</span></button>
+              </span>
             </div>
             <input type="hidden" id="eduUpdated" value="false">
+            <input type="hidden" id="eduConfirmed" value="false">
             <div class="edu-top">
               <div><label>Education Level</label>
                 <select id="eduLevel" required>
@@ -222,6 +228,10 @@
           <div class="section-card" id="licenceCard" style="display:none;">
             <div class="step-header"><span class="step-num">3B</span> Driving Licence Information <span class="bn">(ড্রাইভিং লাইসেন্সের তথ্য)</span></div>
             <p class="step-instruction">For Drivers only. Please provide the current driving licence details. <span class="bn">(শুধুমাত্র ড্রাইভারদের জন্য। বর্তমান ড্রাইভিং লাইসেন্সের তথ্য দিন।)</span></p>
+            <div id="licStatusBox" class="edu-status" style="display:none;">
+              <span id="licStatusText"></span>
+              <button type="button" id="btnLicConfirm" class="btn-edu btn-edu-ok" onclick="confirmLic()">&#10003; Licence information is correct <span class="bn">(তথ্য সঠিক)</span></button>
+            </div>
             <div class="edu-top" style="grid-template-columns: 1fr 1fr 1fr;">
               <div><label>Licence Category</label>
                 <select id="licenceCategory">
@@ -442,13 +452,15 @@
       function setupEducation(edu) {
         loadedEducation = (edu && (edu.level || edu.degree)) ? edu : null;
         const box = document.getElementById('eduStatusBox');
-        box.style.display = 'flex';
+        box.style.display = 'flex'; box.classList.remove('ok');
+        document.getElementById('eduConfirmed').value = 'false';
+        document.getElementById('btnEduConfirm').style.display = loadedEducation ? 'inline-block' : 'none';
         document.getElementById('btnEduCancel').style.display = 'none';
         if (loadedEducation) {
           fillEdu(loadedEducation);
           setEduLocked(true);
           document.getElementById('eduUpdated').value = 'false';
-          document.getElementById('eduStatusText').innerHTML = 'Education information has been filled in from HR records. If it is outdated or incorrect, click <b>Update Education</b> and enter the new information. <span class="bn">(এইচআর রেকর্ড থেকে শিক্ষাগত তথ্য দেওয়া হয়েছে। তথ্য পুরনো বা ভুল হলে "Update Education" চাপুন ও নতুন তথ্য দিন।)</span>';
+          document.getElementById('eduStatusText').innerHTML = 'Education information has been filled in from HR records. Please check it: if it is correct, click <b>Information is correct</b>; if it is outdated or incorrect, click <b>Update Education</b> and enter the new information. <span class="bn">(এইচআর রেকর্ড থেকে শিক্ষাগত তথ্য দেওয়া হয়েছে। তথ্য সঠিক হলে "Information is correct" চাপুন; পুরনো বা ভুল হলে "Update Education" চাপুন ও নতুন তথ্য দিন।)</span>';
           document.getElementById('btnEduUpdate').style.display = 'inline-block';
         } else {
           fillEdu(null);
@@ -458,7 +470,16 @@
           document.getElementById('btnEduUpdate').style.display = 'none';
         }
       }
+      function confirmEdu() {
+        document.getElementById('eduConfirmed').value = 'true';
+        document.getElementById('btnEduConfirm').style.display = 'none';
+        document.getElementById('eduStatusBox').classList.add('ok');
+        document.getElementById('eduStatusText').innerHTML = '&#10003; <b>Confirmed by supervisor:</b> the education information below is correct. <span class="bn">(সুপারভাইজার কর্তৃক নিশ্চিত: নিচের শিক্ষাগত তথ্য সঠিক।)</span>';
+      }
       function startEduUpdate() {
+        document.getElementById('eduConfirmed').value = 'false';
+        document.getElementById('btnEduConfirm').style.display = 'none';
+        document.getElementById('eduStatusBox').classList.remove('ok');
         fillEdu(null);
         setEduLocked(false);
         document.getElementById('eduUpdated').value = 'true';
@@ -487,7 +508,30 @@
           document.getElementById('licenceIssue').value = toIsoDate(lic.issueDate);
           document.getElementById('licenceExpiry').value = toIsoDate(lic.expiryDate);
         }
+        licLoaded = (currentIsDriver && lic && (lic.category || lic.expiryDate)) ? licValues() : null;
+        licConfirmed = false;
+        const lb = document.getElementById('licStatusBox');
+        lb.classList.remove('ok');
+        lb.style.display = licLoaded ? 'flex' : 'none';
+        document.getElementById('btnLicConfirm').style.display = 'inline-block';
+        document.getElementById('licStatusText').innerHTML = 'Licence information has been filled in from HR records. If it is correct, click <b>Licence information is correct</b>; otherwise change the details below. <span class="bn">(এইচআর রেকর্ড থেকে লাইসেন্সের তথ্য দেওয়া হয়েছে। সঠিক হলে বাটনটি চাপুন; না হলে নিচে তথ্য পরিবর্তন করুন।)</span>';
       }
+      let licLoaded = null, licConfirmed = false;
+      function licValues() { return ['licenceCategory','licenceIssue','licenceExpiry'].map(f => document.getElementById(f).value).join('|'); }
+      function licChanged() { return licLoaded !== null && licValues() !== licLoaded; }
+      function confirmLic() {
+        licConfirmed = true;
+        document.getElementById('btnLicConfirm').style.display = 'none';
+        document.getElementById('licStatusBox').classList.add('ok');
+        document.getElementById('licStatusText').innerHTML = '&#10003; <b>Confirmed by supervisor:</b> the licence information below is correct. <span class="bn">(সুপারভাইজার কর্তৃক নিশ্চিত: নিচের লাইসেন্সের তথ্য সঠিক।)</span>';
+      }
+      document.addEventListener('change', e => {
+        if (['licenceCategory','licenceIssue','licenceExpiry'].includes(e.target.id) && licChanged()) {
+          document.getElementById('licStatusBox').style.display = 'none';
+        }
+      });
+      function eduPending() { return document.getElementById('btnEduConfirm').style.display !== 'none' && document.getElementById('eduUpdated').value !== 'true'; }
+      function licPending() { return currentIsDriver && licLoaded !== null && !licConfirmed && !licChanged(); }
 
       function resetTopLevelForm() {
         const formFieldset = document.getElementById('formContent');
@@ -588,6 +632,8 @@
       function submitData() {
         if (!isEvaluatorVerified) return alert("Please Verify Your Identity before submitting.");
         if (!isOtpVerified) return alert("Please complete Email verification before submitting.");
+        if (eduPending()) { document.getElementById('eduStatusBox').scrollIntoView({behavior:'smooth',block:'center'}); return alert("Please confirm the education information (click 'Information is correct') or update it before submitting."); }
+        if (licPending()) { document.getElementById('licStatusBox').scrollIntoView({behavior:'smooth',block:'center'}); return alert("Please confirm the driving licence information or change it before submitting."); }
 
         const btn = document.getElementById('submitBtn');
         btn.innerText = "Processing & Saving Evaluation... Please Wait";
@@ -614,6 +660,8 @@
           eduLevel: document.getElementById('eduLevel').value,
           eduCompletion: document.getElementById('eduCompletion').value,
           eduUpdated: document.getElementById('eduUpdated').value === 'true',
+          eduConfirmed: document.getElementById('eduConfirmed').value === 'true',
+          licConfirmed: licConfirmed && !licChanged(),
           isDriver: currentIsDriver,
           licenceCategory: currentIsDriver ? document.getElementById('licenceCategory').value : '',
           licenceIssue: currentIsDriver ? document.getElementById('licenceIssue').value : '',
@@ -664,7 +712,9 @@
         const editable = el => el && !el.readOnly && !el.disabled && !el.classList.contains('readonly-field');
         function target() {
           if (!val('empId')) return val('searchInput') ? document.querySelector('button[onclick="searchEmployee()"]') : $('searchInput');
+          if (typeof eduPending === 'function' && eduPending()) return $('btnEduConfirm');
           for (const f of ['eduLevel','eduCompletion','eduDegree','eduInstitution','eduMajor','eduYear','eduResult']) { const el = $(f); if (shown(el) && editable(el) && !val(f)) return el; }
+          if (typeof licPending === 'function' && licPending()) return $('btnLicConfirm');
           if (shown($('licenceCard'))) for (const f of ['licenceCategory','licenceIssue','licenceExpiry']) if (!val(f)) return $(f);
           if (shown($('btnAck')) && !$('btnAck').disabled) return $('btnAck');
           for (const tr of document.querySelectorAll('#criteriaTableBody tr')) { const r = tr.querySelector('input[type=radio]'); if (r && !tr.querySelector('input[type=radio]:checked')) return r; }
@@ -678,16 +728,38 @@
         }
         const ar = document.createElement('div');
         ar.id = 'nsArrow';
-        ar.innerHTML = '<svg width="40" height="26" viewBox="0 0 40 26"><path d="M2 10h22V3l14 10-14 10v-7H2z" fill="#e11d48"/></svg>';
+        ar.innerHTML = '<svg width="36" height="24" viewBox="0 0 40 26"><path d="M2 10h22V3l14 10-14 10v-7H2z" fill="#e11d48"/></svg>';
         document.body.appendChild(ar);
+        const W = 36, H = 24, GAP = 6;
+        const TEXTY = /^(P|SPAN|TD|TH|LI|H1|H2|H3|H4|H5|H6|LABEL|STRONG|B|I|EM|SMALL|IMG|SVG|PATH|A|INPUT|SELECT|TEXTAREA|BUTTON|OPTION)$/;
+        function freeAt(x, y) {
+          if (x < 0 || y < 0 || x > innerWidth || y > innerHeight) return x >= 0 && x <= innerWidth;
+          const e = document.elementFromPoint(x, y);
+          if (!e || e === document.body || e === document.documentElement) return true;
+          if (TEXTY.test(e.tagName)) return false;
+          return ![...e.childNodes].some(n => n.nodeType === 3 && n.textContent.trim());
+        }
+        function boxFree(l, t) {
+          const pts = [[l + 2, t + 2], [l + W - 2, t + 2], [l + 2, t + H - 2], [l + W - 2, t + H - 2], [l + W / 2, t + H / 2]];
+          return pts.every(p => freeAt(p[0], p[1]));
+        }
         function place() {
-          const el = target();
+          let el = target();
           if (!shown(el)) { ar.style.display = 'none'; return; }
-          const r = el.getBoundingClientRect(), sx = window.scrollX, sy = window.scrollY, W = 40, H = 26;
-          const top = el.tagName === 'BUTTON' || el.type === 'radio' || r.left < W + 10;
-          ar.classList.toggle('ns-top', top);
-          if (top) { ar.style.left = (r.left + sx + r.width / 2 - W / 2) + 'px'; ar.style.top = (r.top + sy - W / 2 - H / 2 - 4) + 'px'; }
-          else { ar.style.left = (r.left + sx - W - 6) + 'px'; ar.style.top = (r.top + sy + r.height / 2 - H / 2) + 'px'; }
+          let pref = el.tagName === 'BUTTON' ? ['right', 'left', 'top', 'bottom'] : ['left', 'right', 'top', 'bottom'];
+          if (el.type === 'radio') { el = el.closest('tr').firstElementChild; pref = ['left', 'top', 'bottom']; }
+          const r = el.getBoundingClientRect();
+          const pos = {
+            left:   { l: r.left - W - GAP, t: r.top + r.height / 2 - H / 2, rot: 0 },
+            right:  { l: r.right + GAP, t: r.top + r.height / 2 - H / 2, rot: 180 },
+            top:    { l: r.left + r.width / 2 - W / 2, t: r.top - H - GAP, rot: 90 },
+            bottom: { l: r.left + r.width / 2 - W / 2, t: r.bottom + GAP, rot: -90 }
+          };
+          const pick = pref.find(k => boxFree(pos[k].l, pos[k].t)) || pref[0];
+          const p = pos[pick];
+          ar.style.transform = 'rotate(' + p.rot + 'deg)';
+          ar.style.left = (p.l + scrollX) + 'px';
+          ar.style.top = (p.t + scrollY) + 'px';
           ar.style.display = 'block';
         }
         ['input','change','scroll','resize'].forEach(e => window.addEventListener(e, place, true));
