@@ -667,7 +667,7 @@
           if (!s) return null;
           return s.closest('.section-card') || s.parentElement.parentElement;
         };
-        const labels = { '1':'Search the employee', '3':'Check / update education', '3B':'Enter driving licence details', '4':'Read the scale & click "Scale Acknowledged"', '5':'Rate all criteria', '6':'Write your remarks', '7':'Verify your Employee ID', '8':'Send & verify the OTP', '9':'Submit the evaluation' };
+        const labels = { '1':'Search the employee', '3':'Check / update education', '3B':'Enter driving licence details', '4':'Read the rating scale & confirm', '5':'Rate all criteria', '6':'Write your remarks', '7':'Verify your Employee ID', '8':'Send & verify the OTP', '9':'Submit the evaluation' };
         function nextStep() {
           if (!val('empId')) return '1';
           const eduOk = ['eduLevel','eduCompletion','eduDegree','eduInstitution','eduMajor','eduYear','eduResult'].every(f => val(f) || document.getElementById(f).readOnly || document.getElementById(f).classList.contains('readonly-field'));
