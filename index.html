@@ -137,6 +137,14 @@
         .scale-grid { grid-template-columns: 1fr; }
         .two-col-grid { grid-template-columns: 1fr; }
       }
+      /* ---- Next-step guide ---- */
+      .next-step { box-shadow: 0 0 0 3px rgba(30,91,148,.55), 0 6px 18px rgba(30,91,148,.18); animation: nsPulse 1.6s ease-in-out infinite; position: relative; }
+      @keyframes nsPulse { 0%,100% { box-shadow: 0 0 0 2px rgba(30,91,148,.35), 0 4px 12px rgba(30,91,148,.10); } 50% { box-shadow: 0 0 0 5px rgba(30,91,148,.65), 0 8px 22px rgba(30,91,148,.25); } }
+      .ns-badge { display:inline-flex; align-items:center; gap:6px; margin-left:10px; background:#F59E0B; color:#fff; font-size:12px; font-weight:700; padding:3px 10px; border-radius:999px; vertical-align:middle; animation: nsBounce 1s ease-in-out infinite; white-space:nowrap; }
+      @keyframes nsBounce { 0%,100% { transform: translateX(0); } 50% { transform: translateX(-6px); } }
+      #nsFloat { position: fixed; right: 18px; bottom: 18px; z-index: 999; background:#1e5b94; color:#fff; border:none; border-radius:999px; padding:11px 18px; font-size:14px; font-weight:700; box-shadow:0 6px 18px rgba(0,0,0,.25); cursor:pointer; display:none; }
+      #nsFloat .ns-arrow { display:inline-block; animation: nsDown 1s ease-in-out infinite; }
+      @keyframes nsDown { 0%,100% { transform: translateY(0); } 50% { transform: translateY(4px); } }
     </style>
   </head>
   <body>
@@ -650,6 +658,58 @@
           }
         });
       }
+
+      // ---- Next-step guide: highlights the next step to complete ----
+      (function () {
+        const val = id => { const el = document.getElementById(id); return el ? String(el.value || '').trim() : ''; };
+        const stepBox = num => {
+          const s = [...document.querySelectorAll('.step-num')].find(x => x.textContent.trim() === num);
+          if (!s) return null;
+          return s.closest('.section-card') || s.parentElement.parentElement;
+        };
+        const labels = { '1':'Search the employee', '3':'Check / update education', '3B':'Enter driving licence details', '4':'Read the scale & click "Scale Acknowledged"', '5':'Rate all criteria', '6':'Write your remarks', '7':'Verify your Employee ID', '8':'Send & verify the OTP', '9':'Submit the evaluation' };
+        function nextStep() {
+          if (!val('empId')) return '1';
+          const eduOk = ['eduLevel','eduCompletion','eduDegree','eduInstitution','eduMajor','eduYear','eduResult'].every(f => val(f) || document.getElementById(f).readOnly || document.getElementById(f).classList.contains('readonly-field'));
+          if (!eduOk) return '3';
+          const lic = document.getElementById('licenceCard');
+          if (lic && lic.style.display !== 'none' && !(val('licenceCategory') && val('licenceIssue') && val('licenceExpiry'))) return '3B';
+          if (!document.getElementById('btnAck').disabled) return '4';
+          const rows = document.querySelectorAll('#criteriaTableBody tr').length;
+          const rated = new Set([...document.querySelectorAll('#criteriaTableBody input[type=radio]:checked')].map(r => r.name)).size;
+          if (rows && rated < rows) return '5';
+          if (!val('supervisorRemarks')) return '6';
+          if (typeof isEvaluatorVerified !== 'undefined' && !isEvaluatorVerified) return '7';
+          if (typeof isOtpVerified !== 'undefined' && !isOtpVerified) return '8';
+          return '9';
+        }
+        const fl = document.createElement('button');
+        fl.id = 'nsFloat'; fl.type = 'button';
+        document.body.appendChild(fl);
+        let current = null;
+        function refresh() {
+          const n = nextStep();
+          if (n === current) return;
+          current = n;
+          document.querySelectorAll('.next-step').forEach(e => e.classList.remove('next-step'));
+          document.querySelectorAll('.ns-badge').forEach(e => e.remove());
+          const box = stepBox(n);
+          if (!box) return;
+          box.classList.add('next-step');
+          const hdr = box.querySelector('.step-header') || box;
+          const b = document.createElement('span');
+          b.className = 'ns-badge'; b.innerHTML = '&#9664; Next step';
+          hdr.appendChild(b);
+          fl.innerHTML = 'Next: Step ' + n + ' &ndash; ' + labels[n] + ' <span class="ns-arrow">&#8595;</span>';
+          fl.onclick = () => box.scrollIntoView({ behavior: 'smooth', block: 'center' });
+          fl.style.display = 'block';
+        }
+        document.addEventListener('input', refresh, true);
+        document.addEventListener('change', refresh, true);
+        document.addEventListener('click', () => setTimeout(refresh, 50), true);
+        setInterval(refresh, 800);
+        refresh();
+      })();
     </script>
   </body>
 </html>
